@@ -1,17 +1,27 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Heart, Coins } from 'lucide-vue-next'
+import { Coins, Heart, ShieldCheck, Swords } from 'lucide-vue-next'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '~/components/ui/hover-card'
-import { RARITY_STYLES, formatNumber, rarityOf } from '~/lib/game'
+import { EQUIPMENT_SLOTS, useEquipmentStore } from '~/composable/useEquipment'
+import { useGear, gearPower } from '~/composable/useGear'
+import { RARITY_STYLES, formatNumber, itemStatLines, rarityOf } from '~/lib/game'
 import { useInventoryStore } from '~/composable/useInventory'
 import type { Item } from '~/types'
 
 const props = defineProps<{ item: Item }>()
 
 const inventoryStore = useInventoryStore()
+const equipmentStore = useEquipmentStore()
+const gear = useGear()
+
 const rarity = computed(() => RARITY_STYLES[rarityOf(props.item)])
 const quantity = computed(() => props.item.quantity ?? 0)
 const canEat = computed(() => (props.item.heal ?? 0) > 0)
+const healAmount = computed(() => inventoryStore.healValue(props.item.id))
+const isGear = computed(() => Boolean(props.item.slot))
+const statLines = computed(() => itemStatLines(props.item.stats))
+const slotMeta = computed(() => EQUIPMENT_SLOTS.find(slot => slot.id === props.item.slot) ?? null)
+const currentEquipped = computed(() => (props.item.slot ? equipmentStore.equipped[props.item.slot] : null))
 
 function eat() {
   inventoryStore.useItem(props.item.id)
@@ -19,6 +29,10 @@ function eat() {
 
 function sellOne() {
   inventoryStore.sellItem(props.item.id, 1)
+}
+
+function equip() {
+  gear.equip(props.item)
 }
 
 const gradients: Record<string, string> = {
@@ -62,7 +76,17 @@ const gradients: Record<string, string> = {
           class="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-md border border-rose-400/30 bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-rose-300"
         >
           <Heart class="h-2.5 w-2.5" />
-          {{ item.heal }}
+          {{ healAmount }}
+        </span>
+        <span
+          v-else-if="isGear"
+          class="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-md border border-moss-400/30 bg-moss-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-moss-300"
+        >
+          <component
+            :is="item.slot === 'weapon' ? Swords : ShieldCheck"
+            class="h-2.5 w-2.5"
+          />
+          {{ Math.round(gearPower(item)) }}
         </span>
       </div>
     </HoverCardTrigger>
@@ -79,16 +103,46 @@ const gradients: Record<string, string> = {
           {{ item.icon }}
         </div>
         <div class="min-w-0">
-          <h3
-            class="heading text-sm font-semibold"
-            :class="rarity.text"
-          >
-            {{ item.name }}
-          </h3>
+          <div class="flex items-center gap-1.5">
+            <h3
+              class="heading text-sm font-semibold"
+              :class="rarity.text"
+            >
+              {{ item.name }}
+            </h3>
+            <span
+              v-if="slotMeta"
+              class="rounded border border-white/10 px-1 py-0.5 text-[8px] uppercase tracking-wider text-parchment-faint"
+            >
+              {{ slotMeta.label }}
+            </span>
+          </div>
           <p class="mt-1 text-[11px] leading-relaxed text-parchment-muted">
             {{ item.description }}
           </p>
         </div>
+      </div>
+
+      <div
+        v-if="statLines.length"
+        class="mt-2.5 flex flex-wrap gap-1"
+      >
+        <span
+          v-for="line in statLines"
+          :key="line"
+          class="rounded-md border border-moss-400/20 bg-moss-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-moss-300"
+        >
+          {{ line }}
+        </span>
+      </div>
+      <div
+        v-if="isGear"
+        class="mt-2 text-[10px] text-parchment-faint"
+      >
+        Power score: <span class="font-semibold text-ember-300">{{ Math.round(gearPower(item)) }}</span>
+        <template v-if="currentEquipped">
+          · Current: {{ currentEquipped.name }}
+        </template>
       </div>
 
       <div class="my-3 divider" />
@@ -125,12 +179,20 @@ const gradients: Record<string, string> = {
 
       <div class="mt-3 flex gap-2">
         <button
+          v-if="isGear"
+          class="btn-primary flex-1 !py-1.5 !text-xs"
+          @click="equip"
+        >
+          <Swords class="h-3.5 w-3.5" />
+          Equip
+        </button>
+        <button
           v-if="canEat"
           class="btn-ghost flex-1 !py-1.5 !text-xs"
           @click="eat"
         >
           <Heart class="h-3.5 w-3.5" />
-          Eat ({{ item.heal }})
+          Eat ({{ healAmount }})
         </button>
         <button
           class="btn-ghost flex-1 !py-1.5 !text-xs"

@@ -5,10 +5,12 @@ import Sidebar from '~/components/layout/Sidebar.vue'
 import TopBar from '~/components/layout/TopBar.vue'
 import OfflineBanner from '~/components/layout/OfflineBanner.vue'
 import Toaster from '~/components/ui/toast/Toaster.vue'
+import { usePlayerStore } from '~/composable/usePlayer'
 import { useSaveStore } from '~/composable/useSave'
 
 const route = useRoute()
 const saveStore = useSaveStore()
+const playerStore = usePlayerStore()
 const sidebarOpen = ref(false)
 
 watch(() => route.fullPath, () => {
@@ -58,6 +60,12 @@ onMounted(() => {
         Emberfall · keep the fire alive
       </footer>
     </div>
+
+    <div
+      v-if="playerStore.levelPulse > 0"
+      :key="playerStore.levelPulse"
+      class="level-flash pointer-events-none fixed inset-0 z-[70] bg-[radial-gradient(circle_at_50%_60%,rgba(230,178,118,0.35),transparent_55%)]"
+    />
 
     <Toaster />
     <OfflineBanner />

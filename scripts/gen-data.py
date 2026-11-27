@@ -94,7 +94,7 @@ for index, (name, value, icon, cooked_icon) in enumerate(raw_fish):
 # --------------------------------------------------------------------------
 ores = [
     (6001, "Copper Ore", "A lump of copper ore.", 5, "🟠"),
-    (6002, "Tin Ore", "A lump of tin ore.", 5, "⚪"),
+    (6002, "Tin Ore", "A lump of tin ore.", 5, "🪨"),
     (6003, "Iron Ore", "A lump of iron ore.", 10, "🔩"),
     (6004, "Coal", "A chunk of coal.", 15, "⚫"),
     (6005, "Gold Ore", "A glimmering lump of gold ore.", 20, "🟡"),
@@ -146,6 +146,46 @@ loot = [
 ]
 for loot_id, name, desc, value, icon, rarity in loot:
     items.append(item(loot_id, name, desc, value, icon, "loot", rarity=rarity))
+
+# Gear and consumables are laid over the loot table so drops become useful.
+gear = {
+    10001: ("weapon", {"attack": 1, "strength": 1}),
+    10030: ("weapon", {"attack": 2, "strength": 2}),
+    10012: ("weapon", {"attack": 3, "strength": 4}),
+    10007: ("weapon", {"attack": 4, "strength": 5}),
+    10024: ("weapon", {"attack": 8, "strength": 10}),
+    10022: ("weapon", {"attack": 5, "strength": 4, "crit": 6}),
+    10008: ("weapon", {"attack": 7, "strength": 9, "crit": 3}),
+    10028: ("weapon", {"attack": 11, "strength": 13, "crit": 5}),
+    10014: ("armor", {"defense": 2}),
+    10006: ("armor", {"defense": 3, "hitpoints": 15}),
+    10013: ("armor", {"defense": 3, "hitpoints": 10}),
+    10032: ("armor", {"defense": 6, "hitpoints": 25}),
+    10026: ("armor", {"defense": 8, "hitpoints": 40}),
+    10016: ("trinket", {"defense": 1, "hitpoints": 5}),
+    10020: ("trinket", {"defense": 2, "crit": 4}),
+    10011: ("trinket", {"crit": 5}),
+    10015: ("trinket", {"attack": 2, "strength": 2}),
+    10018: ("trinket", {"attack": 2, "crit": 3}),
+    10017: ("trinket", {"goldBonus": 10}),
+    10005: ("trinket", {"goldBonus": 15, "hitpoints": 10}),
+    10023: ("trinket", {"crit": 6, "hitpoints": 10}),
+    10025: ("trinket", {"strength": 2}),
+    10027: ("trinket", {"hitpoints": 15, "crit": 4}),
+    10031: ("trinket", {"attack": 3, "strength": 3, "defense": 3, "crit": 3}),
+    10009: ("trinket", {"strength": 5, "hitpoints": 20}),
+    10029: ("trinket", {"hitpoints": 30}),
+}
+consumables = {10019: 60, 10010: 150}
+
+for entry in items:
+    if entry["id"] in gear:
+        entry["type"] = "equipment"
+        entry["slot"] = gear[entry["id"]][0]
+        entry["stats"] = gear[entry["id"]][1]
+    if entry["id"] in consumables:
+        entry["type"] = "food"
+        entry["heal"] = consumables[entry["id"]]
 
 with open("data/items.json", "w", encoding="utf-8") as handle:
     json.dump(items, handle, indent=2, ensure_ascii=False)

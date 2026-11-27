@@ -2,13 +2,16 @@
 import { computed, ref } from 'vue'
 import { Backpack, Coins, Heart, Search, Sparkles } from 'lucide-vue-next'
 import { formatNumber, getItemById } from '~/lib/game'
+import { useEquipmentStore } from '~/composable/useEquipment'
 import { useInventoryStore } from '~/composable/useInventory'
 import { usePlayerStore } from '~/composable/usePlayer'
+import EquipmentPanel from '~/components/game/EquipmentPanel.vue'
 import ItemCard from '~/components/game/ItemCard.vue'
 import type { Item, ItemType } from '~/types'
 
 const inventoryStore = useInventoryStore()
 const playerStore = usePlayerStore()
+const equipmentStore = useEquipmentStore()
 
   type Filter = 'all' | ItemType
 const filter = ref<Filter>('all')
@@ -20,6 +23,7 @@ const filters: Array<{ value: Filter, label: string, icon: string }> = [
   { value: 'fish', label: 'Raw fish', icon: '🐟' },
   { value: 'log', label: 'Logs', icon: '🪵' },
   { value: 'ore', label: 'Ore', icon: '⛏️' },
+  { value: 'equipment', label: 'Gear', icon: '⚔️' },
   { value: 'loot', label: 'Loot', icon: '💎' },
   { value: 'material', label: 'Materials', icon: '🌫️' },
 ]
@@ -52,6 +56,7 @@ const counts = computed<Record<Filter, number>>(() => ({
   ore: inventoryStore.inventory.filter(item => item.type === 'ore').length,
   loot: inventoryStore.inventory.filter(item => item.type === 'loot').length,
   material: inventoryStore.inventory.filter(item => item.type === 'material').length,
+  equipment: inventoryStore.inventory.filter(item => item.type === 'equipment').length,
 }))
 
 const merchantIds = [2101, 2106, 2111, 2113]
@@ -93,7 +98,7 @@ function sellAllLoot(): void {
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div class="rounded-xl border border-white/[0.07] bg-black/25 px-4 py-2 text-center">
             <div class="heading text-base font-semibold tabular-nums">
               {{ inventoryStore.inventory.length }}
@@ -111,6 +116,14 @@ function sellAllLoot(): void {
             </div>
           </div>
           <div class="rounded-xl border border-white/[0.07] bg-black/25 px-4 py-2 text-center">
+            <div class="heading text-base font-semibold tabular-nums text-moss-300">
+              {{ Math.round(equipmentStore.power) }}
+            </div>
+            <div class="stat-label">
+              power
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/[0.07] bg-black/25 px-4 py-2 text-center">
             <div class="heading text-base font-semibold tabular-nums text-ember-300">
               {{ formatNumber(playerStore.gold) }}
             </div>
@@ -121,6 +134,8 @@ function sellAllLoot(): void {
         </div>
       </div>
     </section>
+
+    <EquipmentPanel compact />
 
     <!-- provisioner -->
     <section class="panel p-4 sm:p-5">
@@ -149,7 +164,7 @@ function sellAllLoot(): void {
               {{ entry.item.name }}
             </div>
             <div class="mt-0.5 inline-flex items-center gap-1 text-[10px] text-rose-300">
-              <Heart class="h-3 w-3" /> +{{ entry.item.heal }} HP
+              <Heart class="h-3 w-3" /> +{{ inventoryStore.healValue(entry.item.id) }} HP
             </div>
           </div>
           <button
@@ -250,7 +265,7 @@ function sellAllLoot(): void {
     </section>
 
     <p class="text-center text-[10px] text-parchment-faint">
-      Hover an item to inspect it, eat food, or sell it for gold.
+      Hover an item to equip gear, eat food, or sell it for gold.
     </p>
   </div>
 </template>

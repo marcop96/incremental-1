@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { toast } from '@/components/ui/toast/use-toast'
 import { getItem, getItemById, getItemByName } from '~/lib/game'
+import { useCampStore } from '~/composable/useCamp'
 import { usePlayerStore } from '~/composable/usePlayer'
 import type { Item } from '~/types'
 
@@ -11,6 +12,7 @@ const STARTER_ITEMS: Array<{ id: number, quantity: number }> = [
 
 export const useInventoryStore = defineStore('inventory', () => {
   const playerStore = usePlayerStore()
+  const campStore = useCampStore()
 
   const starterInventory: Item[] = []
   for (const { id, quantity } of STARTER_ITEMS) {
@@ -71,6 +73,12 @@ export const useInventoryStore = defineStore('inventory', () => {
     return true
   }
 
+  function healValue(idOrName: number | string): number {
+    const item = typeof idOrName === 'number' ? getItemById(idOrName) : getItemByName(idOrName)
+    if (!item) return 0
+    return Math.round((item.heal ?? 0) * campStore.bonuses.foodMultiplier)
+  }
+
   function useItem(idOrName: number | string, silent = false): boolean {
     const item = typeof idOrName === 'number' ? getItemById(idOrName) : getItemByName(idOrName)
     if (!item) return false
@@ -84,7 +92,7 @@ export const useInventoryStore = defineStore('inventory', () => {
       return false
     }
 
-    const healed = playerStore.heal(item.heal)
+    const healed = playerStore.heal(healValue(item.id))
     removeItem(item.id, 1)
     if (!silent) {
       toast({ title: `Ate ${item.name}`, description: `Restored ${healed} health.` })
@@ -164,6 +172,7 @@ export const useInventoryStore = defineStore('inventory', () => {
     addItem,
     removeItem,
     useItem,
+    healValue,
     sellItem,
     buyItem,
     priceOf,

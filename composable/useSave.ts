@@ -2,13 +2,16 @@ import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 import { toast } from '@/components/ui/toast/use-toast'
 import { formatDuration, formatNumber } from '~/lib/game'
+import { useBountyStore } from '~/composable/useBounties'
+import { useCampStore } from '~/composable/useCamp'
 import { useCombatStore } from '~/composable/useCombat'
+import { useEquipmentStore } from '~/composable/useEquipment'
 import { useGatherStore } from '~/composable/useGather'
 import { useInventoryStore } from '~/composable/useInventory'
 import { usePlayerStore } from '~/composable/usePlayer'
 import { useSkillStore } from '~/composable/useSkills'
 import type { AttackStyle } from '~/composable/useCombat'
-import type { Skill } from '~/types'
+import type { Bounty, EquipmentSlot, Skill } from '~/types'
 
 const SAVE_KEY = 'emberfall.save.v1'
 const SAVE_VERSION = 1
@@ -24,6 +27,9 @@ interface SaveData {
   player: { gold: number, currentHealth: number, kills: number }
   gather: { resourceId: number | null, elapsed: number, totalActions?: number }
   combat: { monsterId: number, attackStyle: AttackStyle, autoEat: boolean }
+  equipment: Record<EquipmentSlot, number | null>
+  camp: Record<string, number>
+  bounties: { active: Bounty[], completed: number }
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'saved'
@@ -43,6 +49,9 @@ export const useSaveStore = defineStore('save', () => {
   const inventoryStore = useInventoryStore()
   const gatherStore = useGatherStore()
   const combatStore = useCombatStore()
+  const campStore = useCampStore()
+  const equipmentStore = useEquipmentStore()
+  const bountyStore = useBountyStore()
 
   const isReady = ref(false)
   const saveStatus = ref<SaveStatus>('idle')
@@ -75,6 +84,9 @@ export const useSaveStore = defineStore('save', () => {
         attackStyle: combatStore.attackStyle,
         autoEat: combatStore.autoEat,
       },
+      equipment: equipmentStore.serialize(),
+      camp: campStore.serialize(),
+      bounties: bountyStore.serialize(),
     }
   }
 
@@ -147,9 +159,12 @@ export const useSaveStore = defineStore('save', () => {
 
     if (Array.isArray(data.skills)) skillStore.replaceSkills(data.skills)
     if (data.activeSkillId !== undefined) skillStore.setActiveSkill(data.activeSkillId)
+    campStore.hydrate(data.camp)
+    equipmentStore.hydrate(data.equipment)
     if (Array.isArray(data.inventory)) inventoryStore.hydrate(data.inventory)
     if (data.player) playerStore.hydrate(data.player)
     combatStore.hydrate(data.combat)
+    bountyStore.hydrate(data.bounties)
 
     const savedAt = Number(data.savedAt) || Date.now()
     lastSavedAt.value = savedAt
@@ -196,9 +211,17 @@ export const useSaveStore = defineStore('save', () => {
     started = true
 
     load()
+    bountyStore.ensure()
     isReady.value = true
 
     watch(snapshot, scheduleSave, { deep: true })
+
+    // Campfire recovery: only outside combat, so it cannot trivialize a fight.
+    setInterval(() => {
+      if (!combatStore.isActive && !playerStore.isDead && campStore.bonuses.regen > 0) {
+        playerStore.heal(campStore.bonuses.regen)
+      }
+    }, 5000)
 
     window.addEventListener('beforeunload', saveNow)
     document.addEventListener('visibilitychange', () => {

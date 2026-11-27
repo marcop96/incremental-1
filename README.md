@@ -10,10 +10,13 @@ moving without you. Inspired by Melvor Idle and the clicker classics.
 - **9 skills** — Woodcutting, Fishing, Mining, Firemaking, Cooking, Attack, Strength, Defense, Hitpoints.
 - **One action at a time** — gathering continues while you browse, but starting a fight interrupts it.
 - **Real production chains** — logs burn into Ash, raw fish cook into meals, and meals heal you in combat.
-- **Combat** — pick a monster, choose an attack style, auto-eat from your bag, and watch the loot pile up.
-- **Gold economy** — monsters drop gold, loot can be sold, and the trail provisioner sells cooked food.
+- **Combat with choices** — pick a monster, choose an attack style, and use active abilities: Heavy Blow, Guard, and Second Wind.
+- **Equipment** — monster loot includes weapons, armor, and trinkets with real stats. Equip the best gear or auto-equip upgrades.
+- **Base camp upgrades** — spend gold on permanent bonuses: gathering speed, double drops, max health, crit, gold find, food healing, regeneration, and offline efficiency.
+- **Bounty board** — three rotating contracts for gathering, cooking, burning, and slaying. Claim them for gold and XP, reroll the awkward ones, and earn a cache every five completions.
+- **Gold economy** — monsters drop gold, loot can be sold, the trail provisioner sells meals, and every gold coin can become a permanent upgrade.
 - **Persistent save** — autosaves to `localStorage` with versioned data, saves on tab close, and catches you up on up to 8 hours of offline gathering.
-- **Level-up feedback** — XP bars, floating gains, loot toasts, rare-drop announcements, and offline reports.
+- **Feel** — ambient world scene, unique skill colors, progress rings, floating damage/heals, crit flashes, ability cooldowns, bounty-ready pulses, level-up glow, rare-drop toasts, and offline reports.
 
 ## Tech stack
 
@@ -51,16 +54,21 @@ components/
   layout/      Sidebar, TopBar, OfflineBanner
   ui/          shadcn-style primitives (toast, hover card, progress)
 composable/
-  useSkills    skill definitions + levels/xp table helpers
-  usePlayer    gold, health, XP/levels, stats
-  useInventory stacking, eating, buying, selling
-  useGather    action timer, progress, offline catch-up
-  useCombat    combat loop, monsters, drops, auto-eat
-  useSave      versioned persistence + offline reports
-data/          items, resources, monsters, level XP curve
-lib/game.ts    data lookups, XP math, damage rolls, formatting
-pages/         overview, skill/[name], inventory, combat
-scripts/       content generator
+  useSkills     skill definitions + levels/xp table helpers
+  usePlayer     gold, health, XP/levels, stats
+  useInventory  stacking, eating, buying, selling
+  useGather     action timer, progress, offline catch-up
+  useCombat     combat loop, monsters, drops, auto-eat, abilities
+  useCamp       permanent upgrades and their bonuses
+  useEquipment  equipped gear + aggregated stats
+  useGear       equip/unequip/auto-equip coordination
+  useBounties   rotating contracts, progress, rewards, cache
+  useSave       versioned persistence + offline reports
+components/game  scene, cards, XP bars, loadout, abilities, bounties
+data/           items, resources, monsters, level XP curve
+lib/game.ts     data lookups, XP math, damage rolls, formatting
+pages/          overview, skill/[name], inventory, combat, camp, bounties
+scripts/        content generator
 ```
 
 ## Content pipeline
@@ -77,7 +85,7 @@ reference real items. Edit the generator (not just the JSON) when adding content
 ## Save format
 
 Saves are stored under `emberfall.save.v1` and contain skills, inventory, gold, health,
-active action, and the last combat selection. The save store:
+active action, the last combat selection, equipped gear, camp upgrades, and active bounties. The save store:
 
 - throttles writes to `localStorage` (safe while gathering ticks every 100 ms),
 - saves on `beforeunload` and when the tab becomes hidden,
@@ -94,9 +102,10 @@ Use **Reset progress** in the sidebar to wipe the save.
 
 ## Ideas for later
 
-- Equipment slots and weapon/armor stats.
-- Masteries and skill milestones.
-- Quests, zones, and boss encounters.
+- Resource masteries and milestone perks.
+- Quest chains, zones, and multi-phase boss encounters.
+- Set bonuses and gear reforging.
 - A proper shop / auction house.
+- Daily/weekly contracts with unique rewards.
 - Sound effects and music.
 - Cloud saves.

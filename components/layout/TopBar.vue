@@ -23,6 +23,8 @@ const title = computed(() => {
   if (route.path === '/') return 'Overview'
   if (route.path.startsWith('/combat')) return 'Combat'
   if (route.path.startsWith('/inventory')) return 'Inventory'
+  if (route.path.startsWith('/bounties')) return 'Bounties'
+  if (route.path.startsWith('/camp')) return 'Camp'
   if (activeSkill.value) return `${activeSkill.value.name.charAt(0).toUpperCase()}${activeSkill.value.name.slice(1)}`
   return 'Emberfall'
 })
@@ -31,6 +33,8 @@ const subtitle = computed(() => {
   if (route.path === '/') return 'Your journey so far'
   if (route.path.startsWith('/combat')) return 'Test your steel against the wilds'
   if (route.path.startsWith('/inventory')) return 'Everything you carry'
+  if (route.path.startsWith('/bounties')) return 'Small goals, real rewards'
+  if (route.path.startsWith('/camp')) return 'Permanent upgrades for the road ahead'
   return meta.value?.description ?? ''
 })
 </script>

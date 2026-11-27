@@ -5,10 +5,13 @@ import {
   Flame,
   LayoutDashboard,
   RotateCcw,
+  ScrollText,
   Swords,
+  Tent,
   X,
 } from 'lucide-vue-next'
 import { formatNumber, levelProgress } from '~/lib/game'
+import { useBountyStore } from '~/composable/useBounties'
 import { useGatherStore } from '~/composable/useGather'
 import { usePlayerStore } from '~/composable/usePlayer'
 import { useSaveStore } from '~/composable/useSave'
@@ -24,11 +27,14 @@ const skillStore = useSkillStore()
 const gatherStore = useGatherStore()
 const saveStore = useSaveStore()
 const playerStore = usePlayerStore()
+const bountyStore = useBountyStore()
 
 const navItems = [
   { label: 'Overview', to: '/', icon: LayoutDashboard, match: (path: string) => path === '/' },
   { label: 'Combat', to: '/combat', icon: Swords, match: (path: string) => path.startsWith('/combat') },
   { label: 'Inventory', to: '/inventory', icon: Backpack, match: (path: string) => path.startsWith('/inventory') },
+  { label: 'Bounties', to: '/bounties', icon: ScrollText, match: (path: string) => path.startsWith('/bounties') },
+  { label: 'Camp', to: '/camp', icon: Tent, match: (path: string) => path.startsWith('/camp') },
 ]
 
 const groups = [
@@ -124,6 +130,12 @@ function reset(): void {
             class="h-4 w-4"
           />
           {{ item.label }}
+          <span
+            v-if="item.to === '/bounties' && bountyStore.readyCount > 0"
+            class="ml-auto rounded-full bg-ember-400 px-1.5 py-0.5 text-[9px] font-bold leading-none text-ink-950"
+          >
+            {{ bountyStore.readyCount }}
+          </span>
         </NuxtLink>
       </div>
 

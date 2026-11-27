@@ -347,7 +347,7 @@
     "name": "Tin Ore",
     "description": "A lump of tin ore.",
     "value": 5,
-    "icon": "⚪",
+    "icon": "🪨",
     "type": "ore"
   },
   {
@@ -412,8 +412,13 @@
     "description": "A crude dagger used by goblins.",
     "value": 10,
     "icon": "🗡️",
-    "type": "loot",
-    "rarity": "common"
+    "type": "equipment",
+    "rarity": "common",
+    "slot": "weapon",
+    "stats": {
+      "attack": 1,
+      "strength": 1
+    }
   },
   {
     "id": 10002,
@@ -448,8 +453,13 @@
     "description": "A relic from a forgotten age.",
     "value": 100,
     "icon": "🏺",
-    "type": "loot",
-    "rarity": "epic"
+    "type": "equipment",
+    "rarity": "epic",
+    "slot": "trinket",
+    "stats": {
+      "goldBonus": 15,
+      "hitpoints": 10
+    }
   },
   {
     "id": 10006,
@@ -457,8 +467,13 @@
     "description": "Armor stitched from tough leather.",
     "value": 75,
     "icon": "🥋",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "armor",
+    "stats": {
+      "defense": 3,
+      "hitpoints": 15
+    }
   },
   {
     "id": 10007,
@@ -466,8 +481,13 @@
     "description": "A heavy axe forged for war.",
     "value": 150,
     "icon": "🪓",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "stats": {
+      "attack": 4,
+      "strength": 5
+    }
   },
   {
     "id": 10008,
@@ -475,8 +495,14 @@
     "description": "A blade that never stops burning.",
     "value": 200,
     "icon": "🔥",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "weapon",
+    "stats": {
+      "attack": 7,
+      "strength": 9,
+      "crit": 3
+    }
   },
   {
     "id": 10009,
@@ -484,8 +510,13 @@
     "description": "An egg of a great dragon.",
     "value": 500,
     "icon": "🥚",
-    "type": "loot",
-    "rarity": "epic"
+    "type": "equipment",
+    "rarity": "epic",
+    "slot": "trinket",
+    "stats": {
+      "strength": 5,
+      "hitpoints": 20
+    }
   },
   {
     "id": 10010,
@@ -493,8 +524,9 @@
     "description": "A potion brewed from rare ingredients.",
     "value": 300,
     "icon": "🧪",
-    "type": "loot",
-    "rarity": "epic"
+    "type": "food",
+    "rarity": "epic",
+    "heal": 150
   },
   {
     "id": 10011,
@@ -502,8 +534,12 @@
     "description": "A precious, glittering gemstone.",
     "value": 250,
     "icon": "💎",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "trinket",
+    "stats": {
+      "crit": 5
+    }
   },
   {
     "id": 10012,
@@ -511,8 +547,13 @@
     "description": "A heavy club used by trolls.",
     "value": 50,
     "icon": "🏏",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "stats": {
+      "attack": 3,
+      "strength": 4
+    }
   },
   {
     "id": 10013,
@@ -520,8 +561,13 @@
     "description": "Thick, mottled troll hide.",
     "value": 100,
     "icon": "🟫",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "armor",
+    "stats": {
+      "defense": 3,
+      "hitpoints": 10
+    }
   },
   {
     "id": 10014,
@@ -529,8 +575,12 @@
     "description": "A shield that has seen better days.",
     "value": 20,
     "icon": "🛡️",
-    "type": "loot",
-    "rarity": "common"
+    "type": "equipment",
+    "rarity": "common",
+    "slot": "armor",
+    "stats": {
+      "defense": 2
+    }
   },
   {
     "id": 10015,
@@ -538,8 +588,13 @@
     "description": "A crystal pulsing with dark energy.",
     "value": 150,
     "icon": "🔮",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "trinket",
+    "stats": {
+      "attack": 2,
+      "strength": 2
+    }
   },
   {
     "id": 10016,
@@ -547,8 +602,13 @@
     "description": "Sturdy boots made from leather.",
     "value": 30,
     "icon": "🥾",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "trinket",
+    "stats": {
+      "defense": 1,
+      "hitpoints": 5
+    }
   },
   {
     "id": 10017,
@@ -556,8 +616,12 @@
     "description": "A pouch stolen by a bandit.",
     "value": 40,
     "icon": "👝",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "trinket",
+    "stats": {
+      "goldBonus": 10
+    }
   },
   {
     "id": 10018,
@@ -565,8 +629,13 @@
     "description": "A long, sharp vampire fang.",
     "value": 120,
     "icon": "🦷",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "trinket",
+    "stats": {
+      "attack": 2,
+      "crit": 3
+    }
   },
   {
     "id": 10019,
@@ -574,8 +643,9 @@
     "description": "A vial of thick, crimson liquid.",
     "value": 200,
     "icon": "🩸",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "food",
+    "rarity": "rare",
+    "heal": 60
   },
   {
     "id": 10020,
@@ -583,8 +653,13 @@
     "description": "A cloak woven from shadow.",
     "value": 300,
     "icon": "🧥",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "trinket",
+    "stats": {
+      "defense": 2,
+      "crit": 4
+    }
   },
   {
     "id": 10021,
@@ -601,8 +676,14 @@
     "description": "A razor-sharp silver claw.",
     "value": 260,
     "icon": "🪝",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "weapon",
+    "stats": {
+      "attack": 5,
+      "strength": 4,
+      "crit": 6
+    }
   },
   {
     "id": 10023,
@@ -610,8 +691,13 @@
     "description": "A stone that glows with moonlight.",
     "value": 350,
     "icon": "🌙",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "trinket",
+    "stats": {
+      "crit": 6,
+      "hitpoints": 10
+    }
   },
   {
     "id": 10024,
@@ -619,8 +705,13 @@
     "description": "A club torn from an ancient tree.",
     "value": 150,
     "icon": "🪵",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "stats": {
+      "attack": 8,
+      "strength": 10
+    }
   },
   {
     "id": 10025,
@@ -628,8 +719,12 @@
     "description": "A tooth the size of a fist.",
     "value": 220,
     "icon": "🦷",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "trinket",
+    "stats": {
+      "strength": 2
+    }
   },
   {
     "id": 10026,
@@ -637,8 +732,13 @@
     "description": "Armor sized for a giant.",
     "value": 400,
     "icon": "🛡️",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "armor",
+    "stats": {
+      "defense": 8,
+      "hitpoints": 40
+    }
   },
   {
     "id": 10027,
@@ -646,8 +746,13 @@
     "description": "A feather that smoulders gently.",
     "value": 250,
     "icon": "🪶",
-    "type": "loot",
-    "rarity": "uncommon"
+    "type": "equipment",
+    "rarity": "uncommon",
+    "slot": "trinket",
+    "stats": {
+      "hitpoints": 15,
+      "crit": 4
+    }
   },
   {
     "id": 10028,
@@ -655,8 +760,14 @@
     "description": "A sword wreathed in living flame.",
     "value": 450,
     "icon": "🗡️",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "weapon",
+    "stats": {
+      "attack": 11,
+      "strength": 13,
+      "crit": 5
+    }
   },
   {
     "id": 10029,
@@ -664,8 +775,12 @@
     "description": "A warm egg, pulsing with rebirth.",
     "value": 800,
     "icon": "🥚",
-    "type": "loot",
-    "rarity": "epic"
+    "type": "equipment",
+    "rarity": "epic",
+    "slot": "trinket",
+    "stats": {
+      "hitpoints": 30
+    }
   },
   {
     "id": 10030,
@@ -673,8 +788,13 @@
     "description": "A plain but serviceable sword.",
     "value": 50,
     "icon": "⚔️",
-    "type": "loot",
-    "rarity": "common"
+    "type": "equipment",
+    "rarity": "common",
+    "slot": "weapon",
+    "stats": {
+      "attack": 2,
+      "strength": 2
+    }
   },
   {
     "id": 10031,
@@ -682,8 +802,15 @@
     "description": "A treasure of legendary rarity.",
     "value": 1000,
     "icon": "🏆",
-    "type": "loot",
-    "rarity": "epic"
+    "type": "equipment",
+    "rarity": "epic",
+    "slot": "trinket",
+    "stats": {
+      "attack": 3,
+      "strength": 3,
+      "defense": 3,
+      "crit": 3
+    }
   },
   {
     "id": 10032,
@@ -691,7 +818,12 @@
     "description": "A scale from a dragon's hide.",
     "value": 500,
     "icon": "🐲",
-    "type": "loot",
-    "rarity": "rare"
+    "type": "equipment",
+    "rarity": "rare",
+    "slot": "armor",
+    "stats": {
+      "defense": 6,
+      "hitpoints": 25
+    }
   }
 ]

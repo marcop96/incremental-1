@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { ArrowRight, Clock, Lock, Sparkles } from 'lucide-vue-next'
 import { formatNumber, getItemById } from '~/lib/game'
+import { useCampStore } from '~/composable/useCamp'
 import { useInventoryStore } from '~/composable/useInventory'
 import { useSkillStore } from '~/composable/useSkills'
 import type { Resource } from '~/types'
@@ -17,6 +18,7 @@ const emit = defineEmits<{ select: [resource: Resource] }>()
 
 const skillStore = useSkillStore()
 const inventoryStore = useInventoryStore()
+const campStore = useCampStore()
 
 const outputItem = computed(() => getItemById(props.resource.outputItemId))
 const inputItem = computed(() => (props.resource.inputItemId ? getItemById(props.resource.inputItemId) : null))
@@ -27,7 +29,8 @@ const missingInput = computed(() =>
   Boolean(props.resource.inputItemId) && inventoryStore.quantityOf(props.resource.inputItemId!) < 1,
 )
 const ownedOutput = computed(() => inventoryStore.quantityOf(props.resource.outputItemId))
-const perHour = computed(() => Math.round(3600 / Math.max(0.1, props.resource.timeToGather)))
+const effectiveTime = computed(() => props.resource.timeToGather / campStore.bonuses.gatherSpeed)
+const perHour = computed(() => Math.round(3600 / Math.max(0.1, effectiveTime.value)))
 
 const tints: Record<string, string> = {
   woodcutting: 'ring-emerald-400/20',
@@ -38,14 +41,27 @@ const tints: Record<string, string> = {
 }
 
 const iconRing = computed(() => tints[props.resource.skillName] ?? 'ring-white/10')
+
+const surfaces: Record<string, string> = {
+  woodcutting: 'from-emerald-500/[0.06]',
+  fishing: 'from-sky-500/[0.06]',
+  mining: 'from-amber-500/[0.06]',
+  firemaking: 'from-orange-500/[0.06]',
+  cooking: 'from-rose-500/[0.06]',
+}
+
+const surface = computed(() =>
+  props.active ? 'from-ember-400/[0.1]' : (surfaces[props.resource.skillName] ?? 'from-white/[0.02]'),
+)
 </script>
 
 <template>
   <button
     type="button"
     :disabled="locked"
-    class="group panel relative flex min-h-[172px] w-full flex-col gap-3 overflow-hidden p-4 text-left transition-all duration-300 disabled:cursor-not-allowed"
+    class="group panel relative flex min-h-[172px] w-full flex-col gap-3 overflow-hidden bg-gradient-to-br p-4 text-left transition-all duration-300 disabled:cursor-not-allowed"
     :class="[
+      surface,
       active
         ? 'border-ember-400/50 bg-ember-400/[0.07] shadow-ember'
         : 'hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06]',
@@ -72,7 +88,7 @@ const iconRing = computed(() => tints[props.resource.skillName] ?? 'ring-white/1
           <span class="chip !px-2 !py-0.5 !text-[10px]">Lv {{ resource.requiredLevel }}</span>
           <span class="chip !px-2 !py-0.5 !text-[10px]">
             <Clock class="h-3 w-3" />
-            {{ resource.timeToGather }}s
+            {{ effectiveTime.toFixed(1) }}s
           </span>
           <span class="chip !px-2 !py-0.5 !text-[10px] text-ember-300">
             <Sparkles class="h-3 w-3" />

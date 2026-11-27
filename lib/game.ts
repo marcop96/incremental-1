@@ -75,16 +75,34 @@ export function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
 
+export function maxHit(attack: number, strength: number): number {
+  return Math.max(2, Math.floor(2 + strength * 0.35 + attack * 0.15))
+}
+
+export function hitChance(attack: number, defense: number): number {
+  return clamp(0.65 + (attack - defense) * 0.01, 0.35, 0.95)
+}
+
 /**
  * Accuracy + max-hit based combat roll.
  * Defense reduces the chance to land; strength raises the damage ceiling.
  * Returns 0 for a miss.
  */
 export function rollDamage(attack: number, strength: number, defense: number): number {
-  const maxHit = Math.max(2, Math.floor(2 + strength * 0.35 + attack * 0.15))
-  const accuracy = clamp(0.65 + (attack - defense) * 0.01, 0.35, 0.95)
-  if (Math.random() > accuracy) return 0
-  return Math.max(1, Math.floor(Math.random() * maxHit) + 1)
+  if (Math.random() > hitChance(attack, defense)) return 0
+  return Math.max(1, Math.floor(Math.random() * maxHit(attack, strength)) + 1)
+}
+
+export function itemStatLines(stats: Item['stats'] | undefined): string[] {
+  if (!stats) return []
+  const lines: string[] = []
+  if (stats.attack) lines.push(`+${stats.attack} Attack`)
+  if (stats.strength) lines.push(`+${stats.strength} Strength`)
+  if (stats.defense) lines.push(`+${stats.defense} Defense`)
+  if (stats.hitpoints) lines.push(`+${stats.hitpoints} HP`)
+  if (stats.crit) lines.push(`+${stats.crit}% Crit`)
+  if (stats.goldBonus) lines.push(`+${stats.goldBonus}% Gold`)
+  return lines
 }
 
 const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })

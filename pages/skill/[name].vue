@@ -12,6 +12,7 @@ import {
   xpForLevel,
   xpToNextLevel,
 } from '~/lib/game'
+import { useCampStore } from '~/composable/useCamp'
 import { useGatherStore } from '~/composable/useGather'
 import { usePlayerStore } from '~/composable/usePlayer'
 import { useSkillStore } from '~/composable/useSkills'
@@ -22,6 +23,7 @@ const route = useRoute()
 const skillStore = useSkillStore()
 const gatherStore = useGatherStore()
 const playerStore = usePlayerStore()
+const campStore = useCampStore()
 
 const skillName = computed(() => String(route.params.name ?? '').toLowerCase())
 const skill = computed(() => skillStore.byName(skillName.value))
@@ -53,15 +55,33 @@ const unlocked = computed(() => resources.value.filter(resource => (skill.value?
 const nextLocked = computed(() => resources.value.find(resource => (skill.value?.level ?? 1) < resource.requiredLevel) ?? null)
 const bestXpPerHour = computed(() => {
   return unlocked.value.reduce((best, resource) => {
-    const rate = (3600 / Math.max(0.1, resource.timeToGather)) * resource.experienceGiven
+    const rate = (3600 / Math.max(0.1, resource.timeToGather / campStore.bonuses.gatherSpeed)) * resource.experienceGiven
     return Math.max(best, rate)
   }, 0)
 })
 
 const activeRate = computed(() => {
   if (!activeResource.value) return 0
-  return (3600 / Math.max(0.1, activeResource.value.timeToGather)) * activeResource.value.experienceGiven
+  return (3600 / Math.max(0.1, activeResource.value.timeToGather / campStore.bonuses.gatherSpeed)) * activeResource.value.experienceGiven
 })
+
+const ringRadius = 30
+const ringCircumference = 2 * Math.PI * ringRadius
+const ringOffset = computed(() => ringCircumference * (1 - levelProgress(skill.value ?? { level: 1, xp: 0 }) / 100))
+
+const themes: Record<string, string> = {
+  woodcutting: 'from-emerald-500/[0.09]',
+  fishing: 'from-sky-500/[0.09]',
+  mining: 'from-amber-500/[0.09]',
+  firemaking: 'from-orange-500/[0.09]',
+  cooking: 'from-rose-500/[0.09]',
+  attack: 'from-red-500/[0.09]',
+  strength: 'from-orange-500/[0.09]',
+  defense: 'from-blue-500/[0.09]',
+  hitpoints: 'from-rose-500/[0.09]',
+}
+
+const theme = computed(() => themes[skill.value?.name ?? ''] ?? 'from-white/[0.03]')
 
 watch(skill, (current) => {
   if (!current) return
@@ -86,11 +106,43 @@ watch(skill, (current) => {
     </NuxtLink>
 
     <!-- header -->
-    <section class="panel relative overflow-hidden p-5 sm:p-6">
+    <section
+      class="panel relative overflow-hidden bg-gradient-to-br p-5 sm:p-6"
+      :class="theme"
+    >
       <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-ember-500/10 blur-3xl" />
+      <span class="pointer-events-none absolute -bottom-8 right-2 text-8xl opacity-[0.045]">
+        {{ skill.icon }}
+      </span>
       <div class="relative flex flex-col gap-5 sm:flex-row sm:items-start">
-        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-black/35 text-4xl ring-1 ring-white/[0.06]">
-          {{ skill.icon }}
+        <div class="relative h-20 w-20 shrink-0">
+          <svg
+            class="absolute inset-0 h-full w-full -rotate-90"
+            viewBox="0 0 72 72"
+          >
+            <circle
+              cx="36"
+              cy="36"
+              :r="ringRadius"
+              fill="none"
+              stroke="rgba(255,255,255,0.07)"
+              stroke-width="3"
+            />
+            <circle
+              cx="36"
+              cy="36"
+              :r="ringRadius"
+              fill="none"
+              class="stroke-moss-400"
+              stroke-width="3"
+              stroke-linecap="round"
+              :stroke-dasharray="ringCircumference"
+              :stroke-dashoffset="ringOffset"
+            />
+          </svg>
+          <div class="absolute inset-2 flex items-center justify-center rounded-full bg-black/40 text-4xl ring-1 ring-white/[0.06]">
+            {{ skill.icon }}
+          </div>
         </div>
 
         <div class="min-w-0 flex-1">
@@ -100,6 +152,18 @@ watch(skill, (current) => {
             </h1>
             <span class="rounded-md border border-ember-400/25 bg-ember-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ember-300">
               Level {{ skill.level }}
+            </span>
+            <span
+              v-if="!isCombat && campStore.levelOf('tools') > 0"
+              class="chip !px-2 !py-0.5 !text-[10px] text-emerald-300"
+            >
+              ⚡ Speed ×{{ campStore.bonuses.gatherSpeed.toFixed(2) }}
+            </span>
+            <span
+              v-if="!isCombat && campStore.levelOf('lucky') > 0"
+              class="chip !px-2 !py-0.5 !text-[10px] text-moss-300"
+            >
+              🍀 Double +{{ Math.round(campStore.bonuses.doubleDrop * 100) }}%
             </span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-parchment-muted">

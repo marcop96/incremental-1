@@ -16,16 +16,16 @@ const isActive = computed(() =>
   gatherStore.isGathering && gatherStore.activeResource?.skillName === props.skill.name,
 )
 
-const tints: Record<string, { glow: string, ring: string, text: string }> = {
-  woodcutting: { glow: 'from-emerald-400/25', ring: 'ring-emerald-400/25', text: 'text-emerald-300' },
-  fishing: { glow: 'from-sky-400/25', ring: 'ring-sky-400/25', text: 'text-sky-300' },
-  mining: { glow: 'from-amber-400/25', ring: 'ring-amber-400/25', text: 'text-amber-300' },
-  firemaking: { glow: 'from-orange-400/25', ring: 'ring-orange-400/25', text: 'text-orange-300' },
-  cooking: { glow: 'from-rose-400/25', ring: 'ring-rose-400/25', text: 'text-rose-300' },
-  attack: { glow: 'from-red-400/25', ring: 'ring-red-400/25', text: 'text-red-300' },
-  strength: { glow: 'from-orange-400/25', ring: 'ring-orange-400/25', text: 'text-orange-300' },
-  defense: { glow: 'from-blue-400/25', ring: 'ring-blue-400/25', text: 'text-blue-300' },
-  hitpoints: { glow: 'from-rose-400/25', ring: 'ring-rose-400/25', text: 'text-rose-300' },
+const tints: Record<string, { glow: string, ring: string, text: string, surface: string, hover: string }> = {
+  woodcutting: { glow: 'from-emerald-400/25', ring: 'ring-emerald-400/25', text: 'text-emerald-300', surface: 'from-emerald-500/[0.08] via-transparent to-transparent', hover: 'hover:border-emerald-400/25' },
+  fishing: { glow: 'from-sky-400/25', ring: 'ring-sky-400/25', text: 'text-sky-300', surface: 'from-sky-500/[0.08] via-transparent to-transparent', hover: 'hover:border-sky-400/25' },
+  mining: { glow: 'from-amber-400/25', ring: 'ring-amber-400/25', text: 'text-amber-300', surface: 'from-amber-500/[0.08] via-transparent to-transparent', hover: 'hover:border-amber-400/25' },
+  firemaking: { glow: 'from-orange-400/25', ring: 'ring-orange-400/25', text: 'text-orange-300', surface: 'from-orange-500/[0.08] via-transparent to-transparent', hover: 'hover:border-orange-400/25' },
+  cooking: { glow: 'from-rose-400/25', ring: 'ring-rose-400/25', text: 'text-rose-300', surface: 'from-rose-500/[0.08] via-transparent to-transparent', hover: 'hover:border-rose-400/25' },
+  attack: { glow: 'from-red-400/25', ring: 'ring-red-400/25', text: 'text-red-300', surface: 'from-red-500/[0.08] via-transparent to-transparent', hover: 'hover:border-red-400/25' },
+  strength: { glow: 'from-orange-400/25', ring: 'ring-orange-400/25', text: 'text-orange-300', surface: 'from-orange-500/[0.08] via-transparent to-transparent', hover: 'hover:border-orange-400/25' },
+  defense: { glow: 'from-blue-400/25', ring: 'ring-blue-400/25', text: 'text-blue-300', surface: 'from-blue-500/[0.08] via-transparent to-transparent', hover: 'hover:border-blue-400/25' },
+  hitpoints: { glow: 'from-rose-400/25', ring: 'ring-rose-400/25', text: 'text-rose-300', surface: 'from-rose-500/[0.08] via-transparent to-transparent', hover: 'hover:border-rose-400/25' },
 }
 
 const tint = computed(() => tints[props.skill.name] ?? tints.woodcutting)
@@ -51,12 +51,16 @@ const xpAtLevel = computed(() => xpForLevel(props.skill.level))
 <template>
   <NuxtLink
     :to="`/skill/${skill.name}`"
-    class="group panel relative flex flex-col gap-4 overflow-hidden p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.055]"
+    class="group panel relative flex flex-col gap-4 overflow-hidden bg-gradient-to-br p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.055]"
+    :class="[tint.surface, tint.hover]"
   >
     <div
       class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br to-transparent opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
       :class="tint.glow"
     />
+    <span class="pointer-events-none absolute -bottom-5 right-1 text-7xl opacity-[0.05] transition-opacity duration-300 group-hover:opacity-[0.1]">
+      {{ skill.icon }}
+    </span>
 
     <div class="relative flex items-start gap-3">
       <div

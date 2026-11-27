@@ -1,22 +1,32 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Coins, Heart, Shield, Skull, Swords, Utensils, Zap } from 'lucide-vue-next'
-import { formatNumber, getItemByName } from '~/lib/game'
+import { formatNumber, getItemByName, hitChance as hitChanceOf, maxHit as maxHitOf } from '~/lib/game'
+import { useBountyStore } from '~/composable/useBounties'
 import { useCombatStore } from '~/composable/useCombat'
 import { useInventoryStore } from '~/composable/useInventory'
 import { usePlayerStore } from '~/composable/usePlayer'
+import AbilityBar from '~/components/game/AbilityBar.vue'
+import EquipmentPanel from '~/components/game/EquipmentPanel.vue'
 import XpBar from '~/components/game/XpBar.vue'
 
 const combatStore = useCombatStore()
 const playerStore = usePlayerStore()
 const inventoryStore = useInventoryStore()
+const bountyStore = useBountyStore()
 
 const playerFloaters = computed(() => combatStore.floaters.filter(floater => floater.side === 'player'))
 const monsterFloaters = computed(() => combatStore.floaters.filter(floater => floater.side === 'monster'))
 const foodCount = computed(() => inventoryStore.foodItems.reduce((total, item) => total + (item.quantity ?? 0), 0))
-const maxHit = computed(() => Math.max(2, Math.floor(2 + playerStore.stats.strength * 0.35 + playerStore.stats.attack * 0.15)))
-const hitChance = computed(() => Math.min(0.95, Math.max(0.35, 0.65 + (playerStore.stats.attack - combatStore.selectedMonster.defense) * 0.01)))
-const dps = computed(() => (maxHit.value * hitChance.value) / 1.5)
+const maxHit = computed(() => maxHitOf(playerStore.stats.attack, playerStore.stats.strength))
+const hitChance = computed(() => hitChanceOf(playerStore.stats.attack, combatStore.selectedMonster.defense))
+const dps = computed(() => ((maxHit.value * hitChance.value) / 1.5) * (1 + playerStore.critChance * 0.8))
+const monsterBounty = computed(() =>
+  bountyStore.active.find(bounty => bounty.kind === 'kill' && bounty.targetId === combatStore.selectedMonsterId) ?? null,
+)
+const monsterBountyProgress = computed(() =>
+  monsterBounty.value ? Math.min(100, (monsterBounty.value.progress / monsterBounty.value.required) * 100) : 0,
+)
 
 const logClasses: Record<string, string> = {
   player: 'text-moss-300',
@@ -83,8 +93,13 @@ function floaterOffset(id: number): string {
     <!-- arena -->
     <section class="grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
       <!-- player -->
-      <div class="panel relative overflow-hidden p-5">
+      <div class="panel relative h-full overflow-hidden p-5">
         <div class="pointer-events-none absolute -left-16 -top-16 h-40 w-40 rounded-full bg-moss-500/10 blur-2xl" />
+        <div
+          v-if="combatStore.playerHitKey"
+          :key="combatStore.playerHitKey"
+          class="hit-flash pointer-events-none absolute inset-0 bg-rose-500/25"
+        />
         <div class="relative flex items-center justify-between">
           <div>
             <p class="stat-label">
@@ -98,7 +113,13 @@ function floaterOffset(id: number): string {
         </div>
 
         <div class="relative mt-4 flex justify-center">
-          <div class="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-moss-500/20 to-black/20 text-5xl">
+          <div
+            class="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-moss-500/20 to-black/20 text-5xl transition-shadow"
+            :class="{
+              'ring-2 ring-sky-400/60 shadow-[0_0_34px_rgba(56,189,248,0.35)]': combatStore.guardActive,
+              'ring-2 ring-ember-400/70 shadow-[0_0_34px_rgba(230,178,118,0.4)]': combatStore.heavyReady && !combatStore.guardActive,
+            }"
+          >
             🧙
             <span
               v-for="floater in playerFloaters"
@@ -166,7 +187,7 @@ function floaterOffset(id: number): string {
           </div>
         </div>
 
-        <div class="mt-4 grid grid-cols-3 gap-2">
+        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div class="rounded-lg border border-white/[0.06] bg-black/25 p-2 text-center">
             <div class="stat-label">
               Max hit
@@ -191,6 +212,14 @@ function floaterOffset(id: number): string {
               {{ dps.toFixed(1) }}
             </div>
           </div>
+          <div class="rounded-lg border border-white/[0.06] bg-black/25 p-2 text-center">
+            <div class="stat-label">
+              Crit
+            </div>
+            <div class="mt-0.5 text-xs font-semibold tabular-nums text-amber-300">
+              {{ Math.round(playerStore.critChance * 100) }}%
+            </div>
+          </div>
         </div>
 
         <div class="mt-4">
@@ -212,6 +241,8 @@ function floaterOffset(id: number): string {
             </button>
           </div>
         </div>
+
+        <AbilityBar class="mt-4" />
       </div>
 
       <!-- center controls -->
@@ -271,8 +302,14 @@ function floaterOffset(id: number): string {
       </div>
 
       <!-- monster -->
-      <div class="panel relative overflow-hidden p-5">
+      <div class="panel relative h-full overflow-hidden p-5">
         <div class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blood-500/10 blur-2xl" />
+        <div
+          v-if="combatStore.monsterHitKey"
+          :key="combatStore.monsterHitKey"
+          class="hit-flash pointer-events-none absolute inset-0"
+          :class="combatStore.monsterHitCrit ? 'bg-amber-300/30' : 'bg-white/15'"
+        />
         <div class="relative flex items-center justify-between">
           <div>
             <p class="stat-label">
@@ -292,7 +329,7 @@ function floaterOffset(id: number): string {
               v-for="floater in monsterFloaters"
               :key="floater.id"
               class="pointer-events-none absolute top-0 animate-float-up whitespace-nowrap text-lg font-black drop-shadow-lg"
-              :class="floater.kind === 'miss' ? 'text-parchment-faint' : 'text-ember-300'"
+              :class="floater.kind === 'crit' ? 'text-amber-300 text-xl' : floater.kind === 'miss' ? 'text-parchment-faint' : 'text-ember-300'"
               :style="{ left: `calc(50% + ${floaterOffset(floater.id)})` }"
             >
               {{ floater.value }}
@@ -378,16 +415,46 @@ function floaterOffset(id: number): string {
           </div>
         </div>
 
-        <div class="mt-4 flex items-center justify-between rounded-lg border border-white/[0.06] bg-black/25 px-3 py-2 text-[10px]">
-          <span class="inline-flex items-center gap-1 text-parchment-faint">
-            <Skull class="h-3 w-3" /> {{ combatStore.kills }} kills
-          </span>
-          <span class="inline-flex items-center gap-1 font-semibold text-ember-300">
-            <Coins class="h-3 w-3" /> +{{ formatNumber(combatStore.goldEarned) }}
-          </span>
+        <div
+          v-if="monsterBounty"
+          class="mt-4"
+        >
+          <div class="stat-label mb-1.5">
+            Active contract
+          </div>
+          <div class="rounded-lg border border-ember-400/20 bg-ember-400/[0.06] p-2">
+            <div class="flex items-baseline justify-between gap-2 text-[10px]">
+              <span class="truncate text-parchment-muted">Slay {{ monsterBounty.required }}× {{ monsterBounty.targetName }}</span>
+              <span class="shrink-0 tabular-nums text-ember-300">{{ monsterBounty.progress }}/{{ monsterBounty.required }}</span>
+            </div>
+            <div class="mt-1.5">
+              <XpBar
+                :value="monsterBountyProgress"
+                color="ember"
+                size="xs"
+              />
+            </div>
+            <div class="mt-1 text-[9px] text-ember-300/80">
+              +{{ monsterBounty.rewardGold }} gold · +{{ monsterBounty.rewardXp }} XP
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-auto pt-4">
+          <div class="flex items-center justify-between rounded-lg border border-white/[0.06] bg-black/25 px-3 py-2 text-[10px]">
+            <span class="inline-flex items-center gap-1 text-parchment-faint">
+              <Skull class="h-3 w-3" /> {{ combatStore.kills }} kills
+            </span>
+            <span class="inline-flex items-center gap-1 font-semibold text-ember-300">
+              <Coins class="h-3 w-3" /> +{{ formatNumber(combatStore.goldEarned) }}
+              <span class="text-[9px] font-normal text-parchment-faint">×{{ playerStore.goldMultiplier.toFixed(2) }}</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
+
+    <EquipmentPanel />
 
     <!-- loot + log -->
     <section class="grid gap-4 lg:grid-cols-2">

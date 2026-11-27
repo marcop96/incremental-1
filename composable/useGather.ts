@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { toast } from '@/components/ui/toast/use-toast'
 import { TICK_INTERVAL, getItemById, getResource } from '~/lib/game'
+import { useBountyStore } from '~/composable/useBounties'
+import { useCampStore } from '~/composable/useCamp'
 import { useInventoryStore } from '~/composable/useInventory'
 import { usePlayerStore } from '~/composable/usePlayer'
 import { useSkillStore } from '~/composable/useSkills'
@@ -32,6 +34,8 @@ export const useGatherStore = defineStore('gather', () => {
   const inventoryStore = useInventoryStore()
   const playerStore = usePlayerStore()
   const skillStore = useSkillStore()
+  const campStore = useCampStore()
+  const bountyStore = useBountyStore()
 
   const activeResourceId = ref<number | null>(null)
   const elapsed = ref(0)
@@ -44,7 +48,9 @@ export const useGatherStore = defineStore('gather', () => {
 
   const activeResource = computed(() => getResource(activeResourceId.value))
   const isGathering = computed(() => activeResource.value !== null)
-  const durationMs = computed(() => Math.max(100, (activeResource.value?.timeToGather ?? 1) * 1000))
+  const durationMs = computed(() =>
+    Math.max(100, ((activeResource.value?.timeToGather ?? 1) * 1000) / campStore.bonuses.gatherSpeed),
+  )
   const progress = computed(() => {
     if (!activeResource.value) return 0
     return Math.min(100, (elapsed.value / durationMs.value) * 100)
@@ -53,12 +59,11 @@ export const useGatherStore = defineStore('gather', () => {
   const xpPerHour = computed(() => {
     const resource = activeResource.value
     if (!resource) return 0
-    return (3600 / Math.max(0.1, resource.timeToGather)) * resource.experienceGiven
+    return (3600 / (durationMs.value / 1000)) * resource.experienceGiven
   })
   const actionsPerHour = computed(() => {
-    const resource = activeResource.value
-    if (!resource) return 0
-    return 3600 / Math.max(0.1, resource.timeToGather)
+    if (!activeResource.value) return 0
+    return 3600 / (durationMs.value / 1000)
   })
 
   function hasRequirements(resource: Resource, notify = false): boolean {
@@ -105,8 +110,11 @@ export const useGatherStore = defineStore('gather', () => {
     }
 
     if (resource.inputItemId) inventoryStore.removeItem(resource.inputItemId, 1)
-    inventoryStore.addItem(resource.outputItemId, 1)
+    const double = Math.random() < campStore.bonuses.doubleDrop
+    const amount = double ? 2 : 1
+    inventoryStore.addItem(resource.outputItemId, amount)
     playerStore.addExperience(resource.skillName, resource.experienceGiven)
+    bountyStore.recordResource(resource.id, 1)
     totalActions.value += 1
 
     const item = getItemById(resource.outputItemId)
@@ -116,7 +124,7 @@ export const useGatherStore = defineStore('gather', () => {
       name: item?.name ?? 'Item',
       icon: item?.icon ?? '❔',
       xp: resource.experienceGiven,
-      amount: 1,
+      amount,
     }
     return true
   }
@@ -189,7 +197,8 @@ export const useGatherStore = defineStore('gather', () => {
     const resource = activeResource.value
     if (!resource) return null
     const duration = durationMs.value
-    let actions = Math.floor(milliseconds / duration)
+    const effectiveMs = milliseconds * campStore.bonuses.offlineMultiplier
+    let actions = Math.floor(effectiveMs / duration)
     if (actions <= 0) return null
     actions = Math.min(actions, MAX_OFFLINE_ACTIONS)
     if (resource.inputItemId) {
@@ -201,8 +210,10 @@ export const useGatherStore = defineStore('gather', () => {
     }
 
     if (resource.inputItemId) inventoryStore.removeItem(resource.inputItemId, actions)
-    inventoryStore.addItem(resource.outputItemId, actions)
+    const bonus = Math.floor(actions * campStore.bonuses.doubleDrop)
+    inventoryStore.addItem(resource.outputItemId, actions + bonus)
     playerStore.addExperience(resource.skillName, resource.experienceGiven * actions, true)
+    bountyStore.recordResource(resource.id, actions, true)
     totalActions.value += actions
     elapsed.value = 0
     ensureLoop()

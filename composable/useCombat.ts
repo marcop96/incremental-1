@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { toast } from '@/components/ui/toast/use-toast'
 import {
   MONSTERS,
@@ -7,8 +7,10 @@ import {
   clamp,
   getItemByName,
   getMonster,
+  maxHit,
   rollDamage,
 } from '~/lib/game'
+import { useBountyStore } from '~/composable/useBounties'
 import { useGatherStore } from '~/composable/useGather'
 import { useInventoryStore } from '~/composable/useInventory'
 import { usePlayerStore } from '~/composable/usePlayer'
@@ -21,6 +23,16 @@ const AUTO_EAT_THRESHOLD = 0.4
 const AUTO_EAT_COOLDOWN = 1200
 
 export type AttackStyle = 'attack' | 'strength' | 'defense'
+export type AbilityId = 'heavy' | 'guard' | 'wind'
+
+export interface AbilityDef {
+  id: AbilityId
+  label: string
+  icon: string
+  cooldown: number
+  description: string
+  tone: string
+}
 
 export interface LootEntry {
   itemId: number
@@ -30,10 +42,40 @@ export interface LootEntry {
   rare: boolean
 }
 
+export const ABILITIES: AbilityDef[] = [
+  {
+    id: 'heavy',
+    label: 'Heavy Blow',
+    icon: '💥',
+    cooldown: 12_000,
+    description: 'Your next strike is a guaranteed 3× damage critical.',
+    tone: 'ember',
+  },
+  {
+    id: 'guard',
+    label: 'Guard',
+    icon: '🛡️',
+    cooldown: 15_000,
+    description: 'Take 60% less damage for 6 seconds.',
+    tone: 'sky',
+  },
+  {
+    id: 'wind',
+    label: 'Second Wind',
+    icon: '🌿',
+    cooldown: 30_000,
+    description: 'Instantly restore 30% of your maximum health.',
+    tone: 'moss',
+  },
+]
+
+const emptyCooldowns = (): Record<AbilityId, number> => ({ heavy: 0, guard: 0, wind: 0 })
+
 export const useCombatStore = defineStore('combat', () => {
   const playerStore = usePlayerStore()
   const inventoryStore = useInventoryStore()
   const gatherStore = useGatherStore()
+  const bountyStore = useBountyStore()
 
   const selectedMonsterId = ref<number>(MONSTERS[0]!.id)
   const monsterHp = ref<number>(MONSTERS[0]!.health)
@@ -47,6 +89,13 @@ export const useCombatStore = defineStore('combat', () => {
   const floaters = ref<FloatingDamage[]>([])
   const kills = ref(0)
   const goldEarned = ref(0)
+  const monsterHitKey = ref(0)
+  const playerHitKey = ref(0)
+  const monsterHitCrit = ref(false)
+
+  const cooldowns = reactive<Record<AbilityId, number>>(emptyCooldowns())
+  const heavyReady = ref(false)
+  const guardRemaining = ref(0)
 
   const playerCooldown = ref(0)
   const monsterCooldown = ref(0)
@@ -61,6 +110,7 @@ export const useCombatStore = defineStore('combat', () => {
   const selectedMonster = computed<Monster>(() => getMonster(selectedMonsterId.value) ?? MONSTERS[0]!)
   const sortedMonsters = computed(() => [...MONSTERS].sort((a, b) => a.level - b.level))
   const monsterHealthPercentage = computed(() => clamp((monsterHp.value / selectedMonster.value.health) * 100, 0, 100))
+  const guardActive = computed(() => guardRemaining.value > 0)
   const playerAttackProgress = computed(() =>
     isActive.value ? clamp((1 - playerCooldown.value / PLAYER_ATTACK_SPEED) * 100, 0, 100) : 0,
   )
@@ -91,10 +141,62 @@ export const useCombatStore = defineStore('combat', () => {
     else loot.value.push({ itemId, name, icon, count: 1, rare })
   }
 
+  function resetAbilities(): void {
+    cooldowns.heavy = 0
+    cooldowns.guard = 0
+    cooldowns.wind = 0
+    heavyReady.value = false
+    guardRemaining.value = 0
+  }
+
+  function useAbility(id: AbilityId): void {
+    const def = ABILITIES.find(ability => ability.id === id)
+    if (!def || !isActive.value || playerStore.isDead) return
+    if (cooldowns[id] > 0) return
+    if (id === 'heavy' && heavyReady.value) return
+    if (id === 'guard' && guardRemaining.value > 0) return
+    if (id === 'wind' && playerStore.currentHealth >= playerStore.maxHealth) {
+      toast({ title: 'Already at full health' })
+      return
+    }
+
+    if (id === 'heavy') {
+      heavyReady.value = true
+      cooldowns.heavy = def.cooldown
+      addFloater('player', 'POWER', 'crit')
+      pushLog('You wind up a Heavy Blow.', 'player')
+    }
+    else if (id === 'guard') {
+      guardRemaining.value = 6_000
+      cooldowns.guard = def.cooldown
+      addFloater('player', 'GUARD', 'heal')
+      pushLog('You raise your guard.', 'player')
+    }
+    else {
+      const healed = playerStore.heal(playerStore.maxHealth * 0.3)
+      cooldowns.wind = def.cooldown
+      addFloater('player', `+${healed}`, 'heal')
+      pushLog(`Second Wind restores ${healed} health.`, 'system')
+    }
+  }
+
   function playerAttack(): void {
     const monster = selectedMonster.value
     const stats = playerStore.stats
-    const damage = rollDamage(stats.attack, stats.strength, monster.defense)
+    let damage = rollDamage(stats.attack, stats.strength, monster.defense)
+    let critical = false
+    let heavy = false
+
+    if (heavyReady.value) {
+      damage = maxHit(stats.attack, stats.strength) * 3
+      critical = true
+      heavy = true
+      heavyReady.value = false
+    }
+    else if (damage > 0 && Math.random() < playerStore.critChance) {
+      damage = Math.round(damage * 1.8)
+      critical = true
+    }
 
     if (damage === 0) {
       addFloater('monster', 'MISS', 'miss')
@@ -102,8 +204,18 @@ export const useCombatStore = defineStore('combat', () => {
     }
     else {
       monsterHp.value = Math.max(0, monsterHp.value - damage)
-      addFloater('monster', `-${damage}`, 'damage')
-      pushLog(`You hit the ${monster.name} for ${damage}.`, 'player', damage)
+      monsterHitKey.value++
+      monsterHitCrit.value = critical
+      addFloater('monster', critical ? `CRIT -${damage}` : `-${damage}`, critical ? 'crit' : 'damage')
+      pushLog(
+        heavy
+          ? `Heavy blow! You deal ${damage} damage to the ${monster.name}.`
+          : critical
+            ? `Critical hit! You deal ${damage} damage to the ${monster.name}.`
+            : `You hit the ${monster.name} for ${damage}.`,
+        'player',
+        damage,
+      )
     }
 
     playerCooldown.value = PLAYER_ATTACK_SPEED
@@ -112,7 +224,11 @@ export const useCombatStore = defineStore('combat', () => {
 
   function monsterAttack(): void {
     const monster = selectedMonster.value
-    const damage = rollDamage(monster.attack, monster.strength, playerStore.stats.defense)
+    let damage = rollDamage(monster.attack, monster.strength, playerStore.stats.defense)
+
+    if (damage > 0 && guardRemaining.value > 0) {
+      damage = Math.max(1, Math.round(damage * 0.4))
+    }
 
     if (damage === 0) {
       addFloater('player', 'MISS', 'miss')
@@ -120,8 +236,15 @@ export const useCombatStore = defineStore('combat', () => {
     }
     else {
       playerStore.takeDamage(damage)
-      addFloater('player', `-${damage}`, 'damage')
-      pushLog(`The ${monster.name} hits you for ${damage}.`, 'monster', damage)
+      playerHitKey.value++
+      addFloater('player', guardRemaining.value > 0 ? `BLOCK -${damage}` : `-${damage}`, 'damage')
+      pushLog(
+        guardRemaining.value > 0
+          ? `You block most of the ${monster.name}'s attack (${damage} damage).`
+          : `The ${monster.name} hits you for ${damage}.`,
+        'monster',
+        damage,
+      )
     }
 
     monsterCooldown.value = monster.speed * 1000
@@ -129,13 +252,13 @@ export const useCombatStore = defineStore('combat', () => {
   }
 
   function tryAutoEat(): void {
-    if (!autoEat.value || playerStore.isDead) return
+    if (!autoEat.value || playerStore.isDead || isRespawning.value) return
     if (playerStore.currentHealth > playerStore.maxHealth * AUTO_EAT_THRESHOLD) return
     const now = Date.now()
     if (now - lastEatAt < AUTO_EAT_COOLDOWN) return
     const food = inventoryStore.bestFood()
     if (!food) return
-    const healed = playerStore.heal(food.heal ?? 0)
+    const healed = playerStore.heal(inventoryStore.healValue(food.id))
     inventoryStore.removeItem(food.id, 1)
     lastEatAt = now
     addFloater('player', `+${healed}`, 'heal')
@@ -146,15 +269,17 @@ export const useCombatStore = defineStore('combat', () => {
     const monster = selectedMonster.value
     kills.value++
     playerStore.registerKill()
-    playerStore.addGold(monster.gold)
-    goldEarned.value += monster.gold
+    const gold = Math.round(monster.gold * playerStore.goldMultiplier)
+    playerStore.addGold(gold)
+    goldEarned.value += gold
 
     const attackXp = Math.floor(monster.xp * 0.66)
     const hitpointsXp = monster.xp - attackXp
     playerStore.addExperience(attackStyle.value, attackXp)
     playerStore.addExperience('hitpoints', hitpointsXp)
+    bountyStore.recordKill(monster.id)
 
-    pushLog(`You defeated the ${monster.name}! +${monster.gold} gold.`, 'level')
+    pushLog(`You defeated the ${monster.name}! +${gold} gold.`, 'level')
 
     for (const drop of monster.drops) {
       if (Math.random() * 100 > drop.chance) continue
@@ -185,6 +310,8 @@ export const useCombatStore = defineStore('combat', () => {
     stopLoop()
     if (respawnTimer) clearTimeout(respawnTimer)
     respawnTimer = null
+    heavyReady.value = false
+    guardRemaining.value = 0
     pushLog('You have died. The world goes dark...', 'death')
     toast({
       title: 'You died',
@@ -201,6 +328,10 @@ export const useCombatStore = defineStore('combat', () => {
 
     playerCooldown.value = Math.max(0, playerCooldown.value - delta)
     monsterCooldown.value = Math.max(0, monsterCooldown.value - delta)
+    guardRemaining.value = Math.max(0, guardRemaining.value - delta)
+    for (const ability of ABILITIES) {
+      cooldowns[ability.id] = Math.max(0, cooldowns[ability.id] - delta)
+    }
 
     if (!isRespawning.value && monsterHp.value > 0 && playerCooldown.value <= 0) {
       playerAttack()
@@ -231,8 +362,8 @@ export const useCombatStore = defineStore('combat', () => {
     if (isRespawning.value) return
     if (monsterHp.value <= 0) monsterHp.value = selectedMonster.value.health
 
-    // Only one action at a time: fighting interrupts skilling.
     gatherStore.stopGathering()
+    resetAbilities()
 
     isActive.value = true
     playerCooldown.value = 600
@@ -246,6 +377,8 @@ export const useCombatStore = defineStore('combat', () => {
     isActive.value = false
     playerCooldown.value = 0
     monsterCooldown.value = 0
+    heavyReady.value = false
+    guardRemaining.value = 0
     stopLoop()
     if (respawnTimer) clearTimeout(respawnTimer)
     respawnTimer = null
@@ -263,6 +396,7 @@ export const useCombatStore = defineStore('combat', () => {
     loot.value = []
     goldEarned.value = 0
     kills.value = 0
+    resetAbilities()
     pushLog(`You approach the ${monster.name} (level ${monster.level}).`, 'system')
   }
 
@@ -270,6 +404,7 @@ export const useCombatStore = defineStore('combat', () => {
     playerStore.respawn()
     monsterHp.value = selectedMonster.value.health
     log.value = []
+    resetAbilities()
     pushLog('You awaken at full strength.', 'system')
   }
 
@@ -317,10 +452,19 @@ export const useCombatStore = defineStore('combat', () => {
     floaters,
     kills,
     goldEarned,
+    monsterHitKey,
+    playerHitKey,
+    monsterHitCrit,
     playerCooldown,
     monsterCooldown,
     playerAttackProgress,
     monsterAttackProgress,
+    abilities: ABILITIES,
+    cooldowns,
+    heavyReady,
+    guardActive,
+    guardRemaining,
+    useAbility,
     start,
     stop,
     selectMonster,
