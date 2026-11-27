@@ -6,7 +6,7 @@
     "requiredLevel": 1,
     "experienceGiven": 25,
     "timeToGather": 1,
-    "itemId": 5001
+    "outputItemId": 5001
   },
   {
     "id": 1002,
@@ -15,7 +15,7 @@
     "requiredLevel": 15,
     "experienceGiven": 37.5,
     "timeToGather": 2,
-    "itemId": 5002
+    "outputItemId": 5002
   },
   {
     "id": 1003,
@@ -24,7 +24,7 @@
     "requiredLevel": 30,
     "experienceGiven": 67.5,
     "timeToGather": 4,
-    "itemId": 5003
+    "outputItemId": 5003
   },
   {
     "id": 1004,
@@ -33,7 +33,7 @@
     "requiredLevel": 45,
     "experienceGiven": 100,
     "timeToGather": 6,
-    "itemId": 5004
+    "outputItemId": 5004
   },
   {
     "id": 1005,
@@ -42,7 +42,7 @@
     "requiredLevel": 60,
     "experienceGiven": 175,
     "timeToGather": 8,
-    "itemId": 5005
+    "outputItemId": 5005
   },
   {
     "id": 1006,
@@ -51,7 +51,7 @@
     "requiredLevel": 75,
     "experienceGiven": 250,
     "timeToGather": 10,
-    "itemId": 5006
+    "outputItemId": 5006
   },
   {
     "id": 1007,
@@ -60,7 +60,7 @@
     "requiredLevel": 90,
     "experienceGiven": 380,
     "timeToGather": 12,
-    "itemId": 5007
+    "outputItemId": 5007
   },
   {
     "id": 1008,
@@ -69,7 +69,7 @@
     "requiredLevel": 35,
     "experienceGiven": 85,
     "timeToGather": 5,
-    "itemId": 5008
+    "outputItemId": 5008
   },
   {
     "id": 1009,
@@ -78,7 +78,7 @@
     "requiredLevel": 50,
     "experienceGiven": 125,
     "timeToGather": 7,
-    "itemId": 5009
+    "outputItemId": 5009
   },
   {
     "id": 1010,
@@ -87,367 +87,392 @@
     "requiredLevel": 85,
     "experienceGiven": 315,
     "timeToGather": 11,
-    "itemId": 5010
+    "outputItemId": 5010
   },
   {
     "id": 2001,
-    "name": "Shrimp",
+    "name": "Raw Shrimp",
     "skillName": "fishing",
     "requiredLevel": 1,
     "experienceGiven": 10,
     "timeToGather": 1,
-    "itemId": 2001
+    "outputItemId": 2001
   },
   {
     "id": 2002,
-    "name": "Sardine",
+    "name": "Raw Sardine",
     "skillName": "fishing",
     "requiredLevel": 5,
     "experienceGiven": 20,
     "timeToGather": 2,
-    "itemId": 2002
+    "outputItemId": 2002
   },
   {
     "id": 2003,
-    "name": "Herring",
+    "name": "Raw Herring",
     "skillName": "fishing",
     "requiredLevel": 10,
     "experienceGiven": 30,
     "timeToGather": 3,
-    "itemId": 2003
+    "outputItemId": 2003
   },
   {
     "id": 2004,
-    "name": "Anchovy",
+    "name": "Raw Anchovy",
     "skillName": "fishing",
     "requiredLevel": 15,
     "experienceGiven": 40,
     "timeToGather": 4,
-    "itemId": 2004
+    "outputItemId": 2004
   },
   {
     "id": 2005,
-    "name": "Mackerel",
+    "name": "Raw Mackerel",
     "skillName": "fishing",
     "requiredLevel": 20,
     "experienceGiven": 50,
     "timeToGather": 5,
-    "itemId": 2005
+    "outputItemId": 2005
   },
   {
     "id": 2006,
-    "name": "Trout",
+    "name": "Raw Trout",
     "skillName": "fishing",
     "requiredLevel": 25,
     "experienceGiven": 60,
     "timeToGather": 6,
-    "itemId": 2006
+    "outputItemId": 2006
   },
   {
     "id": 2007,
-    "name": "Cod",
+    "name": "Raw Cod",
     "skillName": "fishing",
     "requiredLevel": 30,
     "experienceGiven": 70,
     "timeToGather": 7,
-    "itemId": 2007
+    "outputItemId": 2007
   },
   {
     "id": 2008,
-    "name": "Pike",
+    "name": "Raw Pike",
     "skillName": "fishing",
     "requiredLevel": 35,
     "experienceGiven": 80,
     "timeToGather": 8,
-    "itemId": 2008
+    "outputItemId": 2008
   },
   {
     "id": 2009,
-    "name": "Salmon",
+    "name": "Raw Salmon",
     "skillName": "fishing",
     "requiredLevel": 40,
     "experienceGiven": 90,
     "timeToGather": 9,
-    "itemId": 2009
+    "outputItemId": 2009
   },
   {
     "id": 2010,
-    "name": "Tuna",
+    "name": "Raw Tuna",
     "skillName": "fishing",
     "requiredLevel": 50,
     "experienceGiven": 100,
     "timeToGather": 10,
-    "itemId": 2010
+    "outputItemId": 2010
   },
   {
     "id": 2011,
-    "name": "Lobster",
+    "name": "Raw Lobster",
     "skillName": "fishing",
     "requiredLevel": 60,
     "experienceGiven": 120,
     "timeToGather": 11,
-    "itemId": 2011
+    "outputItemId": 2011
   },
   {
     "id": 2012,
-    "name": "Swordfish",
+    "name": "Raw Swordfish",
     "skillName": "fishing",
     "requiredLevel": 70,
     "experienceGiven": 150,
     "timeToGather": 12,
-    "itemId": 2012
+    "outputItemId": 2012
   },
   {
     "id": 2013,
-    "name": "Shark",
+    "name": "Raw Shark",
     "skillName": "fishing",
     "requiredLevel": 80,
     "experienceGiven": 200,
     "timeToGather": 13,
-    "itemId": 2013
+    "outputItemId": 2013
   },
   {
     "id": 2014,
-    "name": "Manta Ray",
+    "name": "Raw Manta Ray",
     "skillName": "fishing",
     "requiredLevel": 90,
     "experienceGiven": 250,
     "timeToGather": 14,
-    "itemId": 2014
+    "outputItemId": 2014
   },
   {
     "id": 2015,
-    "name": "Whale",
+    "name": "Raw Whale",
     "skillName": "fishing",
     "requiredLevel": 99,
     "experienceGiven": 300,
     "timeToGather": 15,
-    "itemId": 2015
+    "outputItemId": 2015
   },
   {
     "id": 3001,
-    "name": "Normal Log",
+    "name": "Burn Normal Log",
     "skillName": "firemaking",
     "requiredLevel": 1,
     "experienceGiven": 25,
     "timeToGather": 1,
-    "itemId": 5001
+    "inputItemId": 5001,
+    "outputItemId": 7001
   },
   {
     "id": 3002,
-    "name": "Oak Log",
+    "name": "Burn Oak Log",
     "skillName": "firemaking",
     "requiredLevel": 15,
     "experienceGiven": 37.5,
     "timeToGather": 2,
-    "itemId": 5002
+    "inputItemId": 5002,
+    "outputItemId": 7001
   },
   {
     "id": 3003,
-    "name": "Willow Log",
+    "name": "Burn Willow Log",
     "skillName": "firemaking",
     "requiredLevel": 30,
     "experienceGiven": 67.5,
     "timeToGather": 4,
-    "itemId": 5003
+    "inputItemId": 5003,
+    "outputItemId": 7001
   },
   {
     "id": 3004,
-    "name": "Maple Log",
+    "name": "Burn Maple Log",
     "skillName": "firemaking",
     "requiredLevel": 45,
     "experienceGiven": 100,
     "timeToGather": 6,
-    "itemId": 5004
+    "inputItemId": 5004,
+    "outputItemId": 7001
   },
   {
     "id": 3005,
-    "name": "Yew Log",
+    "name": "Burn Yew Log",
     "skillName": "firemaking",
     "requiredLevel": 60,
     "experienceGiven": 175,
-    "timeToGather": 8,
-    "itemId": 5005
+    "timeToGather": 7,
+    "inputItemId": 5005,
+    "outputItemId": 7001
   },
   {
     "id": 3006,
-    "name": "Magic Log",
+    "name": "Burn Magic Log",
     "skillName": "firemaking",
     "requiredLevel": 75,
     "experienceGiven": 250,
-    "timeToGather": 10,
-    "itemId": 5006
+    "timeToGather": 7,
+    "inputItemId": 5006,
+    "outputItemId": 7001
   },
   {
     "id": 3007,
-    "name": "Redwood Log",
+    "name": "Burn Redwood Log",
     "skillName": "firemaking",
     "requiredLevel": 90,
     "experienceGiven": 380,
-    "timeToGather": 12,
-    "itemId": 5007
+    "timeToGather": 7,
+    "inputItemId": 5007,
+    "outputItemId": 7001
   },
   {
     "id": 3008,
-    "name": "Teak Log",
+    "name": "Burn Teak Log",
     "skillName": "firemaking",
     "requiredLevel": 35,
     "experienceGiven": 85,
     "timeToGather": 5,
-    "itemId": 5008
+    "inputItemId": 5008,
+    "outputItemId": 7001
   },
   {
     "id": 3009,
-    "name": "Mahogany Log",
+    "name": "Burn Mahogany Log",
     "skillName": "firemaking",
     "requiredLevel": 50,
     "experienceGiven": 125,
     "timeToGather": 7,
-    "itemId": 5009
+    "inputItemId": 5009,
+    "outputItemId": 7001
   },
   {
     "id": 3010,
-    "name": "Elder Log",
+    "name": "Burn Elder Log",
     "skillName": "firemaking",
     "requiredLevel": 85,
     "experienceGiven": 315,
-    "timeToGather": 11,
-    "itemId": 5010
+    "timeToGather": 7,
+    "inputItemId": 5010,
+    "outputItemId": 7001
   },
   {
     "id": 4001,
-    "name": "Shrimp",
+    "name": "Cook Shrimp",
     "skillName": "cooking",
     "requiredLevel": 1,
     "experienceGiven": 10,
     "timeToGather": 1,
-    "itemId": 2001
+    "inputItemId": 2001,
+    "outputItemId": 2101
   },
   {
     "id": 4002,
-    "name": "Sardine",
+    "name": "Cook Sardine",
     "skillName": "cooking",
     "requiredLevel": 5,
     "experienceGiven": 20,
     "timeToGather": 2,
-    "itemId": 2002
+    "inputItemId": 2002,
+    "outputItemId": 2102
   },
   {
     "id": 4003,
-    "name": "Herring",
+    "name": "Cook Herring",
     "skillName": "cooking",
     "requiredLevel": 10,
     "experienceGiven": 30,
     "timeToGather": 3,
-    "itemId": 2003
+    "inputItemId": 2003,
+    "outputItemId": 2103
   },
   {
     "id": 4004,
-    "name": "Anchovy",
+    "name": "Cook Anchovy",
     "skillName": "cooking",
     "requiredLevel": 15,
     "experienceGiven": 40,
     "timeToGather": 4,
-    "itemId": 2004
+    "inputItemId": 2004,
+    "outputItemId": 2104
   },
   {
     "id": 4005,
-    "name": "Mackerel",
+    "name": "Cook Mackerel",
     "skillName": "cooking",
     "requiredLevel": 20,
     "experienceGiven": 50,
     "timeToGather": 5,
-    "itemId": 2005
+    "inputItemId": 2005,
+    "outputItemId": 2105
   },
   {
     "id": 4006,
-    "name": "Trout",
+    "name": "Cook Trout",
     "skillName": "cooking",
     "requiredLevel": 25,
     "experienceGiven": 60,
     "timeToGather": 6,
-    "itemId": 2006
+    "inputItemId": 2006,
+    "outputItemId": 2106
   },
   {
     "id": 4007,
-    "name": "Cod",
+    "name": "Cook Cod",
     "skillName": "cooking",
     "requiredLevel": 30,
     "experienceGiven": 70,
     "timeToGather": 7,
-    "itemId": 2007
+    "inputItemId": 2007,
+    "outputItemId": 2107
   },
   {
     "id": 4008,
-    "name": "Pike",
+    "name": "Cook Pike",
     "skillName": "cooking",
     "requiredLevel": 35,
     "experienceGiven": 80,
     "timeToGather": 8,
-    "itemId": 2008
+    "inputItemId": 2008,
+    "outputItemId": 2108
   },
   {
     "id": 4009,
-    "name": "Salmon",
+    "name": "Cook Salmon",
     "skillName": "cooking",
     "requiredLevel": 40,
     "experienceGiven": 90,
     "timeToGather": 9,
-    "itemId": 2009
+    "inputItemId": 2009,
+    "outputItemId": 2109
   },
   {
     "id": 4010,
-    "name": "Tuna",
+    "name": "Cook Tuna",
     "skillName": "cooking",
     "requiredLevel": 50,
     "experienceGiven": 100,
     "timeToGather": 10,
-    "itemId": 2010
+    "inputItemId": 2010,
+    "outputItemId": 2110
   },
   {
     "id": 4011,
-    "name": "Lobster",
+    "name": "Cook Lobster",
     "skillName": "cooking",
     "requiredLevel": 60,
     "experienceGiven": 120,
     "timeToGather": 11,
-    "itemId": 2011
+    "inputItemId": 2011,
+    "outputItemId": 2111
   },
   {
     "id": 4012,
-    "name": "Swordfish",
+    "name": "Cook Swordfish",
     "skillName": "cooking",
     "requiredLevel": 70,
     "experienceGiven": 150,
     "timeToGather": 12,
-    "itemId": 2012
+    "inputItemId": 2012,
+    "outputItemId": 2112
   },
   {
     "id": 4013,
-    "name": "Shark",
+    "name": "Cook Shark",
     "skillName": "cooking",
     "requiredLevel": 80,
     "experienceGiven": 200,
-    "timeToGather": 13,
-    "itemId": 2013
+    "timeToGather": 12,
+    "inputItemId": 2013,
+    "outputItemId": 2113
   },
   {
     "id": 4014,
-    "name": "Manta Ray",
+    "name": "Cook Manta Ray",
     "skillName": "cooking",
     "requiredLevel": 90,
     "experienceGiven": 250,
-    "timeToGather": 14,
-    "itemId": 2014
+    "timeToGather": 12,
+    "inputItemId": 2014,
+    "outputItemId": 2114
   },
   {
     "id": 4015,
-    "name": "Whale",
+    "name": "Cook Whale",
     "skillName": "cooking",
     "requiredLevel": 99,
     "experienceGiven": 300,
-    "timeToGather": 15,
-    "itemId": 2015
+    "timeToGather": 12,
+    "inputItemId": 2015,
+    "outputItemId": 2115
   },
   {
     "id": 5001,
@@ -456,7 +481,7 @@
     "requiredLevel": 1,
     "experienceGiven": 17.5,
     "timeToGather": 2,
-    "itemId": 6001
+    "outputItemId": 6001
   },
   {
     "id": 5002,
@@ -465,7 +490,7 @@
     "requiredLevel": 1,
     "experienceGiven": 17.5,
     "timeToGather": 2,
-    "itemId": 6002
+    "outputItemId": 6002
   },
   {
     "id": 5003,
@@ -474,7 +499,7 @@
     "requiredLevel": 15,
     "experienceGiven": 35,
     "timeToGather": 3,
-    "itemId": 6003
+    "outputItemId": 6003
   },
   {
     "id": 5004,
@@ -483,7 +508,7 @@
     "requiredLevel": 30,
     "experienceGiven": 50,
     "timeToGather": 4,
-    "itemId": 6004
+    "outputItemId": 6004
   },
   {
     "id": 5005,
@@ -492,7 +517,7 @@
     "requiredLevel": 40,
     "experienceGiven": 65,
     "timeToGather": 5,
-    "itemId": 6005
+    "outputItemId": 6005
   },
   {
     "id": 5006,
@@ -501,7 +526,7 @@
     "requiredLevel": 55,
     "experienceGiven": 80,
     "timeToGather": 6,
-    "itemId": 6006
+    "outputItemId": 6006
   },
   {
     "id": 5007,
@@ -510,7 +535,7 @@
     "requiredLevel": 70,
     "experienceGiven": 95,
     "timeToGather": 7,
-    "itemId": 6007
+    "outputItemId": 6007
   },
   {
     "id": 5008,
@@ -519,6 +544,6 @@
     "requiredLevel": 85,
     "experienceGiven": 125,
     "timeToGather": 8,
-    "itemId": 6008
+    "outputItemId": 6008
   }
 ]

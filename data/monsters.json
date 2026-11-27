@@ -2,58 +2,112 @@
   {
     "id": 1,
     "name": "Goblin",
-    "health": 1,
+    "icon": "👺",
     "level": 1,
-    "currentHealth": 1,
-    "attack": 1,
-    "strength": 1,
+    "health": 8,
+    "attack": 2,
+    "strength": 2,
     "defense": 1,
-    "speed": 3,
+    "speed": 2.2,
     "gold": 5,
-    "xp": 10,
+    "xp": 15,
     "drops": [
       {
         "name": "Bones",
         "chance": 100
       },
       {
-        "name": "Normal Log",
+        "name": "Goblin Dagger",
+        "chance": 25
+      },
+      {
+        "name": "Tattered Cloth",
         "chance": 20
       },
       {
-        "name": "Redwood Log",
+        "name": "Normal Log",
         "chance": 10
-      },
-      {
-        "name": "sword",
-        "chance": 10
-      },
-      {
-        "name": "ultra rare",
-        "chance": 1
-      },
-      {
-        "name": "",
-        "chance": 60
       }
     ]
   },
   {
     "id": 2,
+    "name": "Bandit",
+    "icon": "🥷",
+    "level": 2,
+    "health": 14,
+    "attack": 3,
+    "strength": 3,
+    "defense": 1,
+    "speed": 2.0,
+    "gold": 8,
+    "xp": 25,
+    "drops": [
+      {
+        "name": "Bones",
+        "chance": 100
+      },
+      {
+        "name": "Leather Boots",
+        "chance": 20
+      },
+      {
+        "name": "Stolen Pouch",
+        "chance": 10
+      },
+      {
+        "name": "Sword",
+        "chance": 5
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Skeleton",
+    "icon": "💀",
+    "level": 3,
+    "health": 18,
+    "attack": 4,
+    "strength": 4,
+    "defense": 2,
+    "speed": 2.5,
+    "gold": 10,
+    "xp": 35,
+    "drops": [
+      {
+        "name": "Bones",
+        "chance": 100
+      },
+      {
+        "name": "Broken Shield",
+        "chance": 30
+      },
+      {
+        "name": "Dark Crystal",
+        "chance": 5
+      }
+    ]
+  },
+  {
+    "id": 4,
     "name": "Orc",
-    "health": 20,
+    "icon": "👹",
     "level": 5,
-    "currentHealth": 20,
+    "health": 30,
     "attack": 5,
     "strength": 5,
     "defense": 3,
-    "speed": 2,
+    "speed": 2.5,
     "gold": 15,
-    "xp": 50,
+    "xp": 60,
     "drops": [
       {
-        "name": "Iron Ore",
+        "name": "Bones",
         "chance": 100
+      },
+      {
+        "name": "Iron Ore",
+        "chance": 40
       },
       {
         "name": "Battle Axe",
@@ -70,25 +124,21 @@
       {
         "name": "Ancient Relic",
         "chance": 1
-      },
-      {
-        "name": "",
-        "chance": 69
       }
     ]
   },
   {
-    "id": 3,
+    "id": 5,
     "name": "Troll",
-    "health": 40,
+    "icon": "🧟",
     "level": 8,
-    "currentHealth": 40,
+    "health": 45,
     "attack": 7,
     "strength": 6,
     "defense": 5,
-    "speed": 1,
+    "speed": 3.0,
     "gold": 30,
-    "xp": 80,
+    "xp": 100,
     "drops": [
       {
         "name": "Troll Hide",
@@ -105,56 +155,129 @@
       {
         "name": "Rare Potion",
         "chance": 1
-      },
-      {
-        "name": "",
-        "chance": 69
       }
     ]
   },
   {
-    "id": 4,
-    "name": "Skeleton",
-    "health": 15,
-    "level": 3,
-    "currentHealth": 15,
-    "attack": 4,
-    "strength": 4,
-    "defense": 2,
-    "speed": 3,
-    "gold": 10,
-    "xp": 30,
+    "id": 6,
+    "name": "Vampire",
+    "icon": "🧛",
+    "level": 10,
+    "health": 60,
+    "attack": 10,
+    "strength": 9,
+    "defense": 6,
+    "speed": 2.8,
+    "gold": 60,
+    "xp": 160,
     "drops": [
       {
-        "name": "Bones",
+        "name": "Vampire Fang",
         "chance": 100
       },
       {
-        "name": "Broken Shield",
-        "chance": 30
+        "name": "Blood Potion",
+        "chance": 20
       },
       {
-        "name": "Dark Crystal",
+        "name": "Dark Cloak",
         "chance": 5
-      },
-      {
-        "name": "",
-        "chance": 65
       }
     ]
   },
   {
-    "id": 5,
+    "id": 7,
+    "name": "Werewolf",
+    "icon": "🐺",
+    "level": 12,
+    "health": 75,
+    "attack": 12,
+    "strength": 11,
+    "defense": 8,
+    "speed": 2.4,
+    "gold": 80,
+    "xp": 200,
+    "drops": [
+      {
+        "name": "Werewolf Fur",
+        "chance": 100
+      },
+      {
+        "name": "Silver Claw",
+        "chance": 15
+      },
+      {
+        "name": "Moonstone",
+        "chance": 5
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Giant",
+    "icon": "🗿",
+    "level": 15,
+    "health": 110,
+    "attack": 15,
+    "strength": 14,
+    "defense": 10,
+    "speed": 3.2,
+    "gold": 120,
+    "xp": 300,
+    "drops": [
+      {
+        "name": "Giant's Club",
+        "chance": 100
+      },
+      {
+        "name": "Giant's Tooth",
+        "chance": 10
+      },
+      {
+        "name": "Giant's Armor",
+        "chance": 5
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Phoenix",
+    "icon": "🔥",
+    "level": 18,
+    "health": 100,
+    "attack": 17,
+    "strength": 15,
+    "defense": 9,
+    "speed": 2.0,
+    "gold": 180,
+    "xp": 380,
+    "drops": [
+      {
+        "name": "Phoenix Feather",
+        "chance": 100
+      },
+      {
+        "name": "Flame Sword",
+        "chance": 10
+      },
+      {
+        "name": "Phoenix Egg",
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "id": 10,
     "name": "Dragon",
-    "health": 200,
+    "icon": "🐉",
     "level": 20,
-    "currentHealth": 200,
+    "health": 160,
     "attack": 20,
-    "strength": 25,
-    "defense": 15,
-    "speed": 5,
-    "gold": 500,
-    "xp": 1000,
+    "strength": 18,
+    "defense": 14,
+    "speed": 3.0,
+    "gold": 300,
+    "xp": 600,
     "drops": [
       {
         "name": "Dragon Scale",
@@ -169,163 +292,8 @@
         "chance": 1
       },
       {
-        "name": "",
-        "chance": 70
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "name": "Bandit",
-    "health": 12,
-    "level": 2,
-    "currentHealth": 12,
-    "attack": 3,
-    "strength": 3,
-    "defense": 1,
-    "speed": 4,
-    "gold": 7,
-    "xp": 20,
-    "drops": [
-      {
-        "name": "Bones",
-        "chance": 100
-      },
-      {
-        "name": "Leather Boots",
-        "chance": 20
-      },
-      {
-        "name": "Stolen Pouch",
-        "chance": 10
-      },
-      {
-        "name": "",
-        "chance": 70
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "name": "Vampire",
-    "health": 50,
-    "level": 10,
-    "currentHealth": 50,
-    "attack": 15,
-    "strength": 10,
-    "defense": 8,
-    "speed": 6,
-    "gold": 100,
-    "xp": 200,
-    "drops": [
-      {
-        "name": "Vampire Fang",
-        "chance": 100
-      },
-      {
-        "name": "Blood Potion",
-        "chance": 20
-      },
-      {
-        "name": "Dark Cloak",
-        "chance": 5
-      },
-      {
-        "name": "",
-        "chance": 75
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "name": "Werewolf",
-    "health": 60,
-    "level": 12,
-    "currentHealth": 60,
-    "attack": 18,
-    "strength": 12,
-    "defense": 10,
-    "speed": 7,
-    "gold": 120,
-    "xp": 250,
-    "drops": [
-      {
-        "name": "Werewolf Fur",
-        "chance": 100
-      },
-      {
-        "name": "Silver Claw",
-        "chance": 15
-      },
-      {
-        "name": "Moonstone",
-        "chance": 5
-      },
-      {
-        "name": "",
-        "chance": 80
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "name": "Giant",
-    "health": 100,
-    "level": 15,
-    "currentHealth": 100,
-    "attack": 25,
-    "strength": 20,
-    "defense": 15,
-    "speed": 3,
-    "gold": 200,
-    "xp": 400,
-    "drops": [
-      {
-        "name": "Giant's Club",
-        "chance": 100
-      },
-      {
-        "name": "Giant's Tooth",
-        "chance": 10
-      },
-      {
-        "name": "Giant's Armor",
-        "chance": 5
-      },
-      {
-        "name": "",
-        "chance": 85
-      }
-    ]
-  },
-  {
-    "id": 10,
-    "name": "Phoenix",
-    "health": 80,
-    "level": 18,
-    "currentHealth": 80,
-    "attack": 22,
-    "strength": 18,
-    "defense": 12,
-    "speed": 8,
-    "gold": 300,
-    "xp": 500,
-    "drops": [
-      {
-        "name": "Phoenix Feather",
-        "chance": 100
-      },
-      {
-        "name": "Flame Sword",
-        "chance": 10
-      },
-      {
-        "name": "Phoenix Egg",
+        "name": "Ultra Rare",
         "chance": 1
-      },
-      {
-        "name": "",
-        "chance": 89
       }
     ]
   }

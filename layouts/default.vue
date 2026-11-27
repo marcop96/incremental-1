@@ -1,80 +1,65 @@
 <script setup lang="ts">
-  import { computed } from 'vue'
-  import { storeToRefs } from 'pinia'
-  import { useSkillStore } from '../composable/useSkills'
-  import { useGatherStore } from '../composable/useGather'
+import { onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import Sidebar from '~/components/layout/Sidebar.vue'
+import TopBar from '~/components/layout/TopBar.vue'
+import OfflineBanner from '~/components/layout/OfflineBanner.vue'
+import Toaster from '~/components/ui/toast/Toaster.vue'
+import { useSaveStore } from '~/composable/useSave'
 
-  const gatherStore = useGatherStore()
-  const skillStore = useSkillStore()
-  const { skills } = storeToRefs(skillStore)
+const route = useRoute()
+const saveStore = useSaveStore()
+const sidebarOpen = ref(false)
 
-  const combatSkills = computed(() => skills.value.filter(skill => skill.isCombat))
-  const nonCombatSkills = computed(() => skills.value.filter(skill => !skill.isCombat))
+watch(() => route.fullPath, () => {
+  sidebarOpen.value = false
+})
+
+onMounted(() => {
+  saveStore.start()
+})
 </script>
 
 <template>
-  <div class="flex h-screen bg-gray-900 text-white">
-    <!-- Sidebar -->
-    <aside class="w-72 bg-gray-800 shadow-xl flex flex-col">
-      <!-- Header -->
-      <header class="p-6 border-b border-gray-700">
-        <h1 class="text-2xl font-bold tracking-wide">Game Menu</h1>
-      </header>
+  <div class="relative flex min-h-screen">
+    <div
+      class="grain"
+      aria-hidden="true"
+    />
 
-      <!-- Navigation -->
-      <nav class="flex-1 p-4 space-y-6 overflow-y-auto">
-        <!-- Inventory -->
-        <button
-          class="w-full flex items-center px-4 py-3 bg-gray-700 rounded hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          @click="skillStore.changeActiveSkill(null)">
-          <!-- Inventory Icon -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18" />
-          </svg>
-          <span>Inventory</span>
-        </button>
+    <Transition
+      enter-active-class="transition-opacity duration-300"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition-opacity duration-200"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="sidebarOpen"
+        class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
+        @click="sidebarOpen = false"
+      />
+    </Transition>
 
-        <!-- Combat Skills -->
-        <div>
-          <h2 class="px-4 py-2 text-lg font-semibold border-b border-gray-700">
-            Combat Skills
-          </h2>
-          <div class="mt-3 space-y-2">
-            <button v-for="skill in combatSkills" :key="skill.id"
-              class="w-full flex justify-between items-center px-4 py-2 bg-gray-700 rounded hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400"
-              @click="skillStore.changeActiveSkill(skill), gatherStore.stopGathering()">
-              <span>{{ skill.name }}</span>
-              <span class="text-sm text-gray-300">({{ skill.level }}/99)</span>
-            </button>
-          </div>
-        </div>
+    <Sidebar
+      :open="sidebarOpen"
+      @close="sidebarOpen = false"
+    />
 
-        <!-- Non-Combat Skills -->
-        <div>
-          <h2 class="px-4 py-2 text-lg font-semibold border-b border-gray-700">
-            Skills
-          </h2>
-          <div class="mt-3 space-y-2">
-            <button v-for="skill in nonCombatSkills" :key="skill.id"
-              class="w-full flex justify-between items-center px-4 py-2 bg-gray-700 rounded hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400"
-              @click="skillStore.changeActiveSkill(skill), gatherStore.stopGathering()">
-              <span>{{ skill.name }}</span>
-              <span class="text-sm text-gray-300">({{ skill.level }}/99)</span>
-            </button>
-          </div>
-        </div>
-      </nav>
+    <div class="relative z-10 flex min-w-0 flex-1 flex-col">
+      <TopBar @toggle="sidebarOpen = true" />
 
-      <!-- Footer -->
-      <footer class="p-4 border-t border-gray-700">
-        <p class="text-xs text-gray-500 text-center">Version 1.0.0</p>
+      <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <slot />
+      </main>
+
+      <footer class="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-[10px] uppercase tracking-[0.2em] text-parchment-faint/60 sm:px-6 lg:px-8">
+        Emberfall · keep the fire alive
       </footer>
-    </aside>
+    </div>
 
-    <!-- Main Content -->
-    <main class="flex-1 p-8 overflow-auto">
-      <NuxtPage />
-    </main>
+    <Toaster />
+    <OfflineBanner />
   </div>
 </template>

@@ -2,463 +2,696 @@
   {
     "id": 5001,
     "name": "Normal Log",
-    "description": "log from a normal tree",
-    "value": 100,
-    "icon": "noto:crossed-swords"
+    "description": "A humble log from a normal tree.",
+    "value": 2,
+    "icon": "🪵",
+    "type": "log"
   },
   {
     "id": 5002,
     "name": "Oak Log",
-    "description": "log from an oak tree. Requires level 15, gives 37.5 experience",
-    "value": 37.5,
-    "icon": "noto:wood"
+    "description": "Sturdy oak, prized by carpenters.",
+    "value": 5,
+    "icon": "🌳",
+    "type": "log"
   },
   {
     "id": 5003,
     "name": "Willow Log",
-    "description": "log from a willow tree. Requires level 30, gives 67.5 experience",
-    "value": 67.5,
-    "icon": "noto:wood"
+    "description": "Pale and flexible willow wood.",
+    "value": 9,
+    "icon": "🌿",
+    "type": "log"
   },
   {
     "id": 5004,
     "name": "Maple Log",
-    "description": "log from a maple tree. Requires level 45, gives 100 experience",
-    "value": 100,
-    "icon": "noto:wood"
+    "description": "Sweet-smelling maple wood.",
+    "value": 16,
+    "icon": "🍁",
+    "type": "log"
   },
   {
     "id": 5005,
     "name": "Yew Log",
-    "description": "log from a yew tree. Requires level 60, gives 175 experience",
-    "value": 175,
-    "icon": "noto:wood"
+    "description": "Dense, ancient yew wood.",
+    "value": 28,
+    "icon": "🌲",
+    "type": "log"
   },
   {
     "id": 5006,
     "name": "Magic Log",
-    "description": "log from a magic tree. Requires level 75, gives 250 experience",
-    "value": 250,
-    "icon": "noto:wood"
+    "description": "The wood hums with latent magic.",
+    "value": 45,
+    "icon": "🪄",
+    "type": "log"
   },
   {
     "id": 5007,
     "name": "Redwood Log",
-    "description": "log from a redwood tree. Requires level 90, gives 380 experience",
-    "value": 380,
-    "icon": "noto:wood"
+    "description": "Towering redwood, rich with resin.",
+    "value": 70,
+    "icon": "🌴",
+    "type": "log"
   },
   {
     "id": 5008,
     "name": "Teak Log",
-    "description": "log from a teak tree. Requires level 35, gives 85 experience",
-    "value": 85,
-    "icon": "noto:wood"
+    "description": "Warm, golden teak wood.",
+    "value": 22,
+    "icon": "🪵",
+    "type": "log"
   },
   {
     "id": 5009,
     "name": "Mahogany Log",
-    "description": "log from a mahogany tree. Requires level 50, gives 125 experience",
-    "value": 125,
-    "icon": "noto:wood"
+    "description": "Deep reddish mahogany.",
+    "value": 34,
+    "icon": "🪵",
+    "type": "log"
   },
   {
     "id": 5010,
     "name": "Elder Log",
-    "description": "log from an elder tree. Requires level 85, gives 315 experience",
-    "value": 315,
-    "icon": "noto:wood"
+    "description": "Wood from a tree older than memory.",
+    "value": 90,
+    "icon": "🌳",
+    "type": "log"
   },
   {
     "id": 2001,
     "name": "Raw Shrimp",
-    "description": "A small, edible marine crustacean.",
+    "description": "Fresh shrimp, ready to cook.",
     "value": 10,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2101,
+    "name": "Cooked Shrimp",
+    "description": "Cooked shrimp. Eat to restore health.",
+    "value": 20,
+    "icon": "🍤",
+    "type": "food",
+    "heal": 8
   },
   {
     "id": 2002,
     "name": "Raw Sardine",
-    "description": "A small, silvery fish often canned.",
+    "description": "Fresh sardine, ready to cook.",
     "value": 20,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2102,
+    "name": "Cooked Sardine",
+    "description": "Cooked sardine. Eat to restore health.",
+    "value": 40,
+    "icon": "🍢",
+    "type": "food",
+    "heal": 12
   },
   {
     "id": 2003,
     "name": "Raw Herring",
-    "description": "A small, oily fish found in the North Atlantic.",
+    "description": "Fresh herring, ready to cook.",
     "value": 30,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2103,
+    "name": "Cooked Herring",
+    "description": "Cooked herring. Eat to restore health.",
+    "value": 60,
+    "icon": "🍣",
+    "type": "food",
+    "heal": 16
   },
   {
     "id": 2004,
     "name": "Raw Anchovy",
-    "description": "A small, common salt-water forage fish.",
+    "description": "Fresh anchovy, ready to cook.",
     "value": 40,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2104,
+    "name": "Cooked Anchovy",
+    "description": "Cooked anchovy. Eat to restore health.",
+    "value": 80,
+    "icon": "🍤",
+    "type": "food",
+    "heal": 20
   },
   {
     "id": 2005,
     "name": "Raw Mackerel",
-    "description": "A fast-swimming fish of the tuna family.",
+    "description": "Fresh mackerel, ready to cook.",
     "value": 50,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2105,
+    "name": "Cooked Mackerel",
+    "description": "Cooked mackerel. Eat to restore health.",
+    "value": 100,
+    "icon": "🍲",
+    "type": "food",
+    "heal": 25
   },
   {
     "id": 2006,
     "name": "Raw Trout",
-    "description": "A freshwater fish highly prized by anglers.",
+    "description": "Fresh trout, ready to cook.",
     "value": 60,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2106,
+    "name": "Cooked Trout",
+    "description": "Cooked trout. Eat to restore health.",
+    "value": 120,
+    "icon": "🍲",
+    "type": "food",
+    "heal": 30
   },
   {
     "id": 2007,
     "name": "Raw Cod",
-    "description": "A large marine fish with a mild flavor.",
+    "description": "Fresh cod, ready to cook.",
     "value": 70,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2107,
+    "name": "Cooked Cod",
+    "description": "Cooked cod. Eat to restore health.",
+    "value": 140,
+    "icon": "🍲",
+    "type": "food",
+    "heal": 35
   },
   {
     "id": 2008,
     "name": "Raw Pike",
-    "description": "A large, predatory freshwater fish.",
+    "description": "Fresh pike, ready to cook.",
     "value": 80,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2108,
+    "name": "Cooked Pike",
+    "description": "Cooked pike. Eat to restore health.",
+    "value": 160,
+    "icon": "🍛",
+    "type": "food",
+    "heal": 40
   },
   {
     "id": 2009,
     "name": "Raw Salmon",
-    "description": "A popular game fish known for its pink flesh.",
+    "description": "Fresh salmon, ready to cook.",
     "value": 90,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2109,
+    "name": "Cooked Salmon",
+    "description": "Cooked salmon. Eat to restore health.",
+    "value": 180,
+    "icon": "🍣",
+    "type": "food",
+    "heal": 45
   },
   {
     "id": 2010,
     "name": "Raw Tuna",
-    "description": "A large, fast-swimming fish of the open seas.",
+    "description": "Fresh tuna, ready to cook.",
     "value": 100,
-    "icon": "mdi:fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2110,
+    "name": "Cooked Tuna",
+    "description": "Cooked tuna. Eat to restore health.",
+    "value": 200,
+    "icon": "🍱",
+    "type": "food",
+    "heal": 55
   },
   {
     "id": 2011,
     "name": "Raw Lobster",
-    "description": "A large marine crustacean with a strong shell.",
+    "description": "Fresh lobster, ready to cook.",
     "value": 120,
-    "icon": "mdi:lobster"
+    "icon": "🦞",
+    "type": "fish"
+  },
+  {
+    "id": 2111,
+    "name": "Cooked Lobster",
+    "description": "Cooked lobster. Eat to restore health.",
+    "value": 240,
+    "icon": "🦞",
+    "type": "food",
+    "heal": 70
   },
   {
     "id": 2012,
     "name": "Raw Swordfish",
-    "description": "A large fish with a long, flat bill.",
+    "description": "Fresh swordfish, ready to cook.",
     "value": 150,
-    "icon": "mdi:sword-fish"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2112,
+    "name": "Cooked Swordfish",
+    "description": "Cooked swordfish. Eat to restore health.",
+    "value": 300,
+    "icon": "🍽️",
+    "type": "food",
+    "heal": 85
   },
   {
     "id": 2013,
     "name": "Raw Shark",
-    "description": "A large, predatory fish known for its sharp teeth.",
+    "description": "Fresh shark, ready to cook.",
     "value": 200,
-    "icon": "mdi:shark"
+    "icon": "🦈",
+    "type": "fish"
+  },
+  {
+    "id": 2113,
+    "name": "Cooked Shark",
+    "description": "Cooked shark. Eat to restore health.",
+    "value": 400,
+    "icon": "🦈",
+    "type": "food",
+    "heal": 100
   },
   {
     "id": 2014,
     "name": "Raw Manta Ray",
-    "description": "A large, flat fish with wing-like pectoral fins.",
+    "description": "Fresh manta ray, ready to cook.",
     "value": 250,
-    "icon": "mdi:ray-start"
+    "icon": "🐟",
+    "type": "fish"
+  },
+  {
+    "id": 2114,
+    "name": "Cooked Manta Ray",
+    "description": "Cooked manta ray. Eat to restore health.",
+    "value": 500,
+    "icon": "🐟",
+    "type": "food",
+    "heal": 120
   },
   {
     "id": 2015,
     "name": "Raw Whale",
-    "description": "The largest marine mammal, known for its size.",
+    "description": "Fresh whale, ready to cook.",
     "value": 300,
-    "icon": "mdi:whale"
+    "icon": "🐋",
+    "type": "fish"
   },
   {
-    "id": 4001,
-    "name": "Raw Shrimp",
-    "description": "A small, edible marine crustacean.",
-    "value": 10,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4002,
-    "name": "Raw Sardine",
-    "description": "A small, silvery fish often canned.",
-    "value": 20,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4003,
-    "name": "Raw Herring",
-    "description": "A small, oily fish found in the North Atlantic.",
-    "value": 30,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4004,
-    "name": "Raw Anchovy",
-    "description": "A small, common salt-water forage fish.",
-    "value": 40,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4005,
-    "name": "Raw Mackerel",
-    "description": "A fast-swimming fish of the tuna family.",
-    "value": 50,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4006,
-    "name": "Raw Trout",
-    "description": "A freshwater fish highly prized by anglers.",
-    "value": 60,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4007,
-    "name": "Raw Cod",
-    "description": "A large marine fish with a mild flavor.",
-    "value": 70,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4008,
-    "name": "Raw Pike",
-    "description": "A large, predatory freshwater fish.",
-    "value": 80,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4009,
-    "name": "Raw Salmon",
-    "description": "A popular game fish known for its pink flesh.",
-    "value": 90,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4010,
-    "name": "Raw Tuna",
-    "description": "A large, fast-swimming fish of the open seas.",
-    "value": 100,
-    "icon": "mdi:fish"
-  },
-  {
-    "id": 4011,
-    "name": "Raw Lobster",
-    "description": "A large marine crustacean with a strong shell.",
-    "value": 120,
-    "icon": "mdi:lobster"
-  },
-  {
-    "id": 4012,
-    "name": "Raw Swordfish",
-    "description": "A large fish with a long, flat bill.",
-    "value": 150,
-    "icon": "mdi:sword-fish"
-  },
-  {
-    "id": 4013,
-    "name": "Raw Shark",
-    "description": "A large, predatory fish known for its sharp teeth.",
-    "value": 200,
-    "icon": "mdi:shark"
-  },
-  {
-    "id": 4014,
-    "name": "Raw Manta Ray",
-    "description": "A large, flat fish with wing-like pectoral fins.",
-    "value": 250,
-    "icon": "mdi:ray-start"
-  },
-  {
-    "id": 4015,
-    "name": "Raw Whale",
-    "description": "The largest marine mammal, known for its size.",
-    "value": 300,
-    "icon": "mdi:whale"
+    "id": 2115,
+    "name": "Cooked Whale",
+    "description": "Cooked whale. Eat to restore health.",
+    "value": 600,
+    "icon": "🐋",
+    "type": "food",
+    "heal": 150
   },
   {
     "id": 6001,
     "name": "Copper Ore",
     "description": "A lump of copper ore.",
     "value": 5,
-    "icon": "copper_ore_icon.png"
+    "icon": "🟠",
+    "type": "ore"
   },
   {
     "id": 6002,
     "name": "Tin Ore",
     "description": "A lump of tin ore.",
     "value": 5,
-    "icon": "tin_ore_icon.png"
+    "icon": "⚪",
+    "type": "ore"
   },
   {
     "id": 6003,
     "name": "Iron Ore",
     "description": "A lump of iron ore.",
     "value": 10,
-    "icon": "iron_ore_icon.png"
+    "icon": "🔩",
+    "type": "ore"
   },
   {
     "id": 6004,
     "name": "Coal",
     "description": "A chunk of coal.",
     "value": 15,
-    "icon": "coal_icon.png"
+    "icon": "⚫",
+    "type": "ore"
   },
   {
     "id": 6005,
     "name": "Gold Ore",
-    "description": "A lump of gold ore.",
+    "description": "A glimmering lump of gold ore.",
     "value": 20,
-    "icon": "gold_ore_icon.png"
+    "icon": "🟡",
+    "type": "ore"
   },
   {
     "id": 6006,
     "name": "Mithril Ore",
-    "description": "A lump of mithril ore.",
+    "description": "A lump of pale mithril ore.",
     "value": 25,
-    "icon": "mithril_ore_icon.png"
+    "icon": "🔷",
+    "type": "ore"
   },
   {
     "id": 6007,
     "name": "Adamantite Ore",
     "description": "A lump of adamantite ore.",
     "value": 30,
-    "icon": "adamantite_ore_icon.png"
+    "icon": "🟢",
+    "type": "ore"
   },
   {
     "id": 6008,
     "name": "Runite Ore",
     "description": "A lump of runite ore.",
     "value": 50,
-    "icon": "runite_ore_icon.png"
+    "icon": "🟣",
+    "type": "ore"
+  },
+  {
+    "id": 7001,
+    "name": "Ash",
+    "description": "What remains after a log has burned.",
+    "value": 1,
+    "icon": "🌫️",
+    "type": "material"
   },
   {
     "id": 10001,
     "name": "Goblin Dagger",
     "description": "A crude dagger used by goblins.",
     "value": 10,
-    "icon": "goblin_dagger_icon.png"
+    "icon": "🗡️",
+    "type": "loot",
+    "rarity": "common"
   },
   {
     "id": 10002,
     "name": "Tattered Cloth",
-    "description": "A torn piece of cloth from a goblin's attire.",
+    "description": "A torn piece of goblin cloth.",
     "value": 2,
-    "icon": "tattered_cloth_icon.png"
+    "icon": "🧵",
+    "type": "loot",
+    "rarity": "common"
   },
   {
     "id": 10003,
     "name": "Bones",
-    "description": "A torn piece of cloth from a goblin's attire.",
+    "description": "The bones of a fallen creature.",
     "value": 2,
-    "icon": "tattered_cloth_icon.png"
-  },
-  {
-    "id": 1000233,
-    "name": "Dragon Scale",
-    "description": "A torn piece of cloth from a goblin's attire.",
-    "value": 2,
-    "icon": "tattered_cloth_icon.png"
+    "icon": "🦴",
+    "type": "loot",
+    "rarity": "common"
   },
   {
     "id": 10004,
     "name": "Magic Herb",
     "description": "A rare herb with magical properties.",
     "value": 50,
-    "icon": "magic_herb_icon.png"
+    "icon": "🌿",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10005,
     "name": "Ancient Relic",
-    "description": "A relic from ancient times.",
+    "description": "A relic from a forgotten age.",
     "value": 100,
-    "icon": "ancient_relic_icon.png"
+    "icon": "🏺",
+    "type": "loot",
+    "rarity": "epic"
   },
   {
     "id": 10006,
     "name": "Leather Armor",
-    "description": "Armor made from leather.",
+    "description": "Armor stitched from tough leather.",
     "value": 75,
-    "icon": "leather_armor_icon.png"
+    "icon": "🥋",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10007,
     "name": "Battle Axe",
-    "description": "A heavy axe used in battle.",
+    "description": "A heavy axe forged for war.",
     "value": 150,
-    "icon": "battle_axe_icon.png"
+    "icon": "🪓",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10008,
     "name": "Fire Sword",
-    "description": "A sword imbued with fire.",
+    "description": "A blade that never stops burning.",
     "value": 200,
-    "icon": "fire_sword_icon.png"
+    "icon": "🔥",
+    "type": "loot",
+    "rarity": "rare"
   },
   {
     "id": 10009,
     "name": "Dragon Egg",
-    "description": "An egg of a dragon.",
+    "description": "An egg of a great dragon.",
     "value": 500,
-    "icon": "dragon_egg_icon.png"
+    "icon": "🥚",
+    "type": "loot",
+    "rarity": "epic"
   },
   {
     "id": 10010,
     "name": "Rare Potion",
-    "description": "A potion with rare ingredients.",
+    "description": "A potion brewed from rare ingredients.",
     "value": 300,
-    "icon": "rare_potion_icon.png"
+    "icon": "🧪",
+    "type": "loot",
+    "rarity": "epic"
   },
   {
     "id": 10011,
     "name": "Gemstone",
-    "description": "A precious gemstone.",
+    "description": "A precious, glittering gemstone.",
     "value": 250,
-    "icon": "gemstone_icon.png"
+    "icon": "💎",
+    "type": "loot",
+    "rarity": "rare"
   },
   {
     "id": 10012,
     "name": "Club",
     "description": "A heavy club used by trolls.",
     "value": 50,
-    "icon": "club_icon.png"
+    "icon": "🏏",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10013,
     "name": "Troll Hide",
-    "description": "The hide of a troll.",
+    "description": "Thick, mottled troll hide.",
     "value": 100,
-    "icon": "troll_hide_icon.png"
+    "icon": "🟫",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10014,
     "name": "Broken Shield",
-    "description": "A shield that is broken.",
+    "description": "A shield that has seen better days.",
     "value": 20,
-    "icon": "broken_shield_icon.png"
+    "icon": "🛡️",
+    "type": "loot",
+    "rarity": "common"
   },
   {
     "id": 10015,
     "name": "Dark Crystal",
-    "description": "A crystal with dark energy.",
+    "description": "A crystal pulsing with dark energy.",
     "value": 150,
-    "icon": "dark_crystal_icon.png"
+    "icon": "🔮",
+    "type": "loot",
+    "rarity": "rare"
   },
   {
     "id": 10016,
     "name": "Leather Boots",
-    "description": "Boots made from leather.",
+    "description": "Sturdy boots made from leather.",
     "value": 30,
-    "icon": "leather_boots_icon.png"
+    "icon": "🥾",
+    "type": "loot",
+    "rarity": "uncommon"
   },
   {
     "id": 10017,
     "name": "Stolen Pouch",
-    "description": "A pouch stolen by bandits.",
+    "description": "A pouch stolen by a bandit.",
     "value": 40,
-    "icon": "stolen_pouch_icon.png"
+    "icon": "👝",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10018,
+    "name": "Vampire Fang",
+    "description": "A long, sharp vampire fang.",
+    "value": 120,
+    "icon": "🦷",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10019,
+    "name": "Blood Potion",
+    "description": "A vial of thick, crimson liquid.",
+    "value": 200,
+    "icon": "🩸",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10020,
+    "name": "Dark Cloak",
+    "description": "A cloak woven from shadow.",
+    "value": 300,
+    "icon": "🧥",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10021,
+    "name": "Werewolf Fur",
+    "description": "Coarse fur from a werewolf.",
+    "value": 130,
+    "icon": "🐺",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10022,
+    "name": "Silver Claw",
+    "description": "A razor-sharp silver claw.",
+    "value": 260,
+    "icon": "🪝",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10023,
+    "name": "Moonstone",
+    "description": "A stone that glows with moonlight.",
+    "value": 350,
+    "icon": "🌙",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10024,
+    "name": "Giant's Club",
+    "description": "A club torn from an ancient tree.",
+    "value": 150,
+    "icon": "🪵",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10025,
+    "name": "Giant's Tooth",
+    "description": "A tooth the size of a fist.",
+    "value": 220,
+    "icon": "🦷",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10026,
+    "name": "Giant's Armor",
+    "description": "Armor sized for a giant.",
+    "value": 400,
+    "icon": "🛡️",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10027,
+    "name": "Phoenix Feather",
+    "description": "A feather that smoulders gently.",
+    "value": 250,
+    "icon": "🪶",
+    "type": "loot",
+    "rarity": "uncommon"
+  },
+  {
+    "id": 10028,
+    "name": "Flame Sword",
+    "description": "A sword wreathed in living flame.",
+    "value": 450,
+    "icon": "🗡️",
+    "type": "loot",
+    "rarity": "rare"
+  },
+  {
+    "id": 10029,
+    "name": "Phoenix Egg",
+    "description": "A warm egg, pulsing with rebirth.",
+    "value": 800,
+    "icon": "🥚",
+    "type": "loot",
+    "rarity": "epic"
+  },
+  {
+    "id": 10030,
+    "name": "Sword",
+    "description": "A plain but serviceable sword.",
+    "value": 50,
+    "icon": "⚔️",
+    "type": "loot",
+    "rarity": "common"
+  },
+  {
+    "id": 10031,
+    "name": "Ultra Rare",
+    "description": "A treasure of legendary rarity.",
+    "value": 1000,
+    "icon": "🏆",
+    "type": "loot",
+    "rarity": "epic"
+  },
+  {
+    "id": 10032,
+    "name": "Dragon Scale",
+    "description": "A scale from a dragon's hide.",
+    "value": 500,
+    "icon": "🐲",
+    "type": "loot",
+    "rarity": "rare"
   }
 ]
